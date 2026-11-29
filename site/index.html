@@ -4,41 +4,509 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="若风的 AI 视频收藏，收录值得观看的 AI 视频、动态演示和中文译版。">
-  <meta name="theme-color" content="#0b1118">
+  <meta name="theme-color" content="#f1f4f8">
   <title>AI 视频收藏 · 若风</title>
   <link rel="canonical" href="https://ai-videos.wangruofeng007.com/">
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" sizes="any">
   <link rel="stylesheet" href="./assets/site.css">
 </head>
 <body>
   <header class="masthead">
     <div class="shell bar">
-      <a class="brand" href="./">AI 视频收藏</a>
-      <a class="quiet" href="https://github.com/wangruofeng/ai-videos">GitHub ↗</a>
+      <a class="brand" href="./">
+        <img class="brand-mark" src="./assets/logo.svg" width="32" height="32" alt="">
+        AI 视频收藏
+      </a>
+      <nav class="site-links" aria-label="站外链接">
+        <a class="quiet" href="https://github.com/wangruofeng/ai-videos">GitHub</a>
+        <a class="quiet" href="https://x.com/oneruofeng" aria-label="若风的 X 主页">X</a>
+      </nav>
     </div>
   </header>
   <main class="shell">
     <h1>AI 视频收藏</h1>
     <p class="intro">关于人工智能的影像、演示与中文译版。</p>
-    <article class="entry">
-      <picture>
-        <img src="./assets/the-last-boring-slide.webp" width="1280" height="720" alt="一艘被锚链拴住的纸船，身后一道海浪沿着指数曲线陡然升起。">
-      </picture>
-      <div class="details">
-        <p class="kind">互动演示</p>
-        <h2>最后一张无聊的幻灯片</h2>
-        <p class="original" lang="en">The Last Boring Slide</p>
-        <p class="summary">当 AI 开始研发下一代 AI，变化会有多快？这场视觉演讲用纸船、多米诺骨牌和一束偏离目标的激光，讨论技术加速与 AI 对齐。</p>
-        <dl>
-          <div><dt>原作</dt><dd><a href="https://x.com/fluxxrider">Nikita · @fluxxrider</a></dd></div>
-          <div><dt>翻译整理</dt><dd><a href="https://github.com/wangruofeng">@wangruofeng</a></dd></div>
-        </dl>
-        <nav aria-label="选择播放语言">
-          <a class="play primary" href="./watch/the-last-boring-slide/zh/" hreflang="zh-CN">播放简体中文版 <span aria-hidden="true">↗</span></a>
-          <a class="play" href="./watch/the-last-boring-slide/en/" hreflang="en">播放英文原版 <span aria-hidden="true">↗</span></a>
-        </nav>
-        <p class="hint">打开后按 A 自动播放，或用方向键翻页。</p>
-      </div>
-    </article>
+    <div class="video-grid">
+      <article class="entry">
+        <picture>
+          <img src="./assets/claude-motion-reel.webp" width="1280" height="720" alt="黑色背景上，排版、节奏和动效设计等英文词汇沿弧线展开">
+        </picture>
+        <div class="details">
+          <p class="kind">动态图形短片</p>
+          <h2>Claude 的 15 秒动效作品集</h2>
+          <p class="summary">Ajith 用一条提示词让 Claude Opus 5.5 为自己做一支求职用的动效作品集。短片在大字排版、几何图形和三维线框之间快速切换。</p>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/ajith_io">Ajith · @ajith_io</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="Claude 的 15 秒动效作品集观看入口">
+            <a class="play primary" href="https://x.com/ajith_io/status/2103449416325890146">在 X 观看短片 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/pdoom-video.webp" width="1280" height="720" alt="橙色 AGI 字样和火花叠加在代码与线稿上">
+        </picture>
+        <div class="details">
+          <p class="kind">动态图形短片</p>
+          <h2 lang="en">P(doom)</h2>
+          <p class="summary">mexicat 用动态排版、发光线条和三维图形呈现围绕 AGI 的想象。Three.js 转发了这支短片，并附上项目仓库。</p>
+          <dl>
+            <div><dt>原作</dt><dd><a href="https://x.com/_mexicat/status/2103108369569726802">mexicat · @_mexicat</a></dd></div>
+            <div><dt>分享</dt><dd><a href="https://x.com/threejs">Three.js · @threejs</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="P(doom) 观看入口">
+            <a class="play primary" href="https://x.com/threejs/status/2104029135790072196">在 X 观看短片 <span aria-hidden="true">↗</span></a>
+            <a class="play" href="https://github.com/mexicat/pdoom-video">查看项目仓库 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/applore-promo.webp" width="1280" height="720" alt="彩色应用图标背景上的 Applore 搜索界面">
+        </picture>
+        <div class="details">
+          <p class="kind">产品宣传片</p>
+          <h2>Applore 产品宣传片</h2>
+          <p class="summary">viggo 分享了一段用 Opus 5.5 制作的宣传片，展示 Applore 的应用图标库和 AI 搜索界面。</p>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/decohack">viggo · @decohack</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="Applore 产品宣传片观看入口">
+            <a class="play primary" href="https://x.com/decohack/status/2102621064518160485">在 X 观看视频 <span aria-hidden="true">↗</span></a>
+            <a class="play" href="https://applore.app/">访问产品网站 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/chip-history.webp" width="1280" height="720" alt="画面并排展示真空管和点接触晶体管">
+        </picture>
+        <div class="details">
+          <p class="kind">科技科普</p>
+          <h2>芯片简史</h2>
+          <p class="summary">Andy L 分享了一支用 Opus 5.5 制作的科普短片，从灯丝讲起，经由真空管和晶体管，讲到 EUV 光刻。</p>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/AndyL5cc">Andy L · @AndyL5cc</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="芯片简史观看入口">
+            <a class="play primary" href="https://x.com/AndyL5cc/status/2104437066755125601">在 X 观看视频 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/hanfu-dance.webp" width="1280" height="720" alt="身穿紫色古风服饰的角色在亭中转身">
+        </picture>
+        <div class="details">
+          <p class="kind">古风短片</p>
+          <h2>紫衣亭中起舞</h2>
+          <p class="summary">一段竖屏古风短片，身穿紫色古风服饰的角色在亭中随镜头转身，衣袖与裙摆随动作摆动。</p>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/AIVideoHub_">AIVideoHub · @AIVideoHub_</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="紫衣亭中起舞观看入口">
+            <a class="play primary" href="https://x.com/AIVideoHub_/status/2084190705006817722">在 X 观看短片 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/tesla-night-car-stunt.webp" width="1280" height="720" alt="一辆车从烟雾中腾空，旁边是一座弧形坡道">
+        </picture>
+        <div class="details">
+          <p class="kind">汽车特技短片</p>
+          <h2>Tesla 夜间飞车特技</h2>
+          <p class="summary">Tesla 发布的夜间汽车特技短片，用多个机位展示车辆在弧形坡道旁腾空的画面。</p>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/Tesla">Tesla · @Tesla</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="Tesla 夜间飞车特技观看入口">
+            <a class="play primary" href="https://x.com/Tesla/status/2110913438293647789">在 X 观看视频 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/flying-cars-night-stunt.webp" width="1280" height="720" alt="一辆车在夜间腾空，下方停着几辆车">
+        </picture>
+        <div class="details">
+          <p class="kind">汽车特技短片</p>
+          <h2>未来有飞行汽车？</h2>
+          <p class="summary">Elon Musk 分享的一段夜间飞车短片，画面切换多个视角，展示汽车从烟雾中腾空、越过前方车辆。</p>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/elonmusk">Elon Musk · @elonmusk</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="未来有飞行汽车？观看入口">
+            <a class="play primary" href="https://x.com/elonmusk/status/2110913107094606330">在 X 观看视频 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/elaya-ai-landing-pages.webp" width="1280" height="720" alt="深蓝色落地页上，一只手用提线操纵橙色机器人">
+        </picture>
+        <div class="details">
+          <p class="kind">网页设计演示</p>
+          <h2>Elaya 的 AI 落地页作品集</h2>
+          <p class="summary">Elaya 用一段短片展示近两个月设计的多款落地页。作者介绍，这些页面使用 Higgsfield、Claude、Cursor 和自制的开源设计技能完成。</p>
+          <dl>
+            <div><dt>原作</dt><dd><a href="https://x.com/elayadesigns">Elaya · @elayadesigns</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="Elaya 的 AI 落地页作品集观看入口">
+            <a class="play primary" href="https://x.com/elayadesigns/status/2114049200749175174">在 X 观看视频 <span aria-hidden="true">↗</span></a>
+            <a class="play" href="https://github.com/elayadesign/ai-design-skills">查看开源设计技能 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/ai-fashion-show.webp" width="1280" height="720" alt="身穿彩色长裙的 AI 生成角色走在时装秀舞台上">
+        </picture>
+        <div class="details">
+          <p class="kind">AI 时装秀</p>
+          <h2>AI 时装秀</h2>
+          <p class="summary">一支 AI 生成的虚构走秀短片，把多位公众人物的形象放上 T 台，用夸张的服装造型和走秀镜头制造反差。</p>
+          <dl>
+            <div><dt>分享</dt><dd><a href="https://x.com/elonmusk">Elon Musk · @elonmusk</a></dd></div>
+            <div><dt>画面署名</dt><dd>InterdimensionalTV</dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="AI 时装秀观看入口">
+            <a class="play primary" href="https://x.com/elonmusk/status/1815187468691316946">在 X 观看短片 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/claude-prompting-playbook.webp" width="1280" height="720" alt="讲者站在写有 The prompting playbook 的投影幕前">
+        </picture>
+        <div class="details">
+          <p class="kind">公开技术讲座</p>
+          <h2>The Prompting Playbook</h2>
+          <p class="summary">Code w/ Claude 公开讲座，介绍如何将提示词原则用在能够规划、执行和调整的智能体上。</p>
+          <dl>
+            <div><dt>分享</dt><dd><a href="https://x.com/Grow_withAI">Ryan Carter · @Grow_withAI</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="The Prompting Playbook 观看入口">
+            <a class="play primary" href="https://x.com/Grow_withAI/status/2119596273162703306">在 X 观看视频 <span aria-hidden="true">↗</span></a>
+            <a class="play" href="https://claude.com/code-with-claude/session/sf-the-prompting-playbook">观看官方回放 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/claude-fable-mythos-52.webp" width="1280" height="720" alt="Claude 标志出现在蓝色弧形地平线之上">
+        </picture>
+        <div class="details">
+          <p class="kind">模型发布短片</p>
+          <h2>Claude Fable 5.2 与 Mythos 5.2</h2>
+          <p class="summary">Claude 官方发布短片。发布帖介绍了两款模型面向复杂技术任务的定位，以及在编程、推理和视觉方面的改进。</p>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/claudeai">Claude · @claudeai</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="Claude Fable 5.2 与 Mythos 5.2 观看入口">
+            <a class="play primary" href="https://x.com/claudeai/status/2119867114450268322">在 X 观看视频 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/jensen-huang-trouble-maker.webp" width="1280" height="720" alt="黄仁勋的形象与一位身穿粉色裙子的舞者同台">
+        </picture>
+        <div class="details">
+          <p class="kind">舞台戏仿短片</p>
+          <h2>黄仁勋跳《Trouble Maker》</h2>
+          <p class="summary">一支舞台表演戏仿剪辑，把黄仁勋的形象放进双人舞，并穿插观众席的反应镜头。</p>
+          <dl>
+            <div><dt>分享</dt><dd><a href="https://x.com/zhousheng6688">888 · @zhousheng6688</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="黄仁勋跳《Trouble Maker》观看入口">
+            <a class="play primary" href="https://x.com/zhousheng6688/status/2119826396822597656">在 X 观看短片 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/mechazilla-catches-starship.webp" width="1280" height="720" alt="星舰悬在发射塔的机械臂之间，远处是海岸">
+        </picture>
+        <div class="details">
+          <p class="kind">航天实录</p>
+          <h2>Mechazilla 接住星舰</h2>
+          <p class="summary">SpaceX 的官方视频记录了星舰返回发射场的过程，从飞船视角切换到地面镜头，展示发射塔机械臂接住星舰的瞬间。</p>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/SpaceX">SpaceX · @SpaceX</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="Mechazilla 接住星舰观看入口">
+            <a class="play primary" href="https://x.com/SpaceX/status/2121715216597827756">在 X 观看视频 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/animated-character-clips.webp" width="1280" height="720" alt="动画角色用粉色化妆镜遮住半张脸">
+        </picture>
+        <div class="details">
+          <p class="kind">动画片段合集</p>
+          <h2>动画角色趣味片段</h2>
+          <p class="summary">一组以动画角色为主的竖屏短片，用特写捕捉照镜子和做鬼脸时的表情。</p>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/JZhen72937">镜月指针 · @JZhen72937</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="动画角色趣味片段观看入口">
+            <a class="play primary" href="https://x.com/JZhen72937/status/2121472631790502006">在 X 观看视频 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/tech-leaders-music-parody.webp" width="1280" height="720" alt="几位科技界知名人物的形象并排出现在街头">
+        </picture>
+        <div class="details">
+          <p class="kind">音乐戏仿短片</p>
+          <h2>科技界名人音乐戏仿</h2>
+          <p class="summary">这支短片把多位科技界知名人物的形象放进街头音乐录像，用对口型和夸张的动作制造喜剧效果。</p>
+          <dl>
+            <div><dt>分享</dt><dd><a href="https://x.com/TheSilkEdit">Ananya · @TheSilkEdit</a></dd></div>
+            <div><dt>视频来源</dt><dd><a href="https://x.com/i/status/2120049058299707786">Anjali 的发布帖</a></dd></div>
+            <div><dt>画面署名</dt><dd>@garylau.ai</dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="科技界名人音乐戏仿观看入口">
+            <a class="play primary" href="https://x.com/TheSilkEdit/status/2121679415646253254">在 X 观看视频 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/ship-42.webp" width="1280" height="720" alt="一名银发角色漂浮在飞船舷外，下方是地球">
+        </picture>
+        <div class="details">
+          <p class="kind">科幻短片</p>
+          <h2 lang="en">Ship 42</h2>
+          <p class="summary">短片通过一位银发角色的视角，想象宇宙如何看待迈入太空时代的人类。画面从地球轨道切回博卡奇卡。</p>
+          <dl>
+            <div><dt>视频来源</dt><dd><a href="https://x.com/KatiaEarth/status/2121914568624820663">Katia Karpenko · @KatiaEarth</a></dd></div>
+            <div><dt>分享</dt><dd><a href="https://x.com/elonmusk">Elon Musk</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="Ship 42 观看入口">
+            <a class="play primary" href="https://x.com/elonmusk/status/2122576221846253837">在 X 观看短片 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/gta-stream-clip.webp" width="1280" height="720" alt="直播镜头中坐在屏幕前的主播 Adin Ross">
+        </picture>
+        <div class="details">
+          <p class="kind">游戏直播片段 · 成人主题</p>
+          <h2>Adin Ross 游戏直播片段</h2>
+          <p class="summary">Dubs 发布的一段夜店场景直播剪辑。转发帖称画面来自《GTA 6》，游戏版本和功能尚未核实。</p>
+          <dl>
+            <div><dt>分享</dt><dd><a href="https://x.com/yuk51440527926">Ethan 听潮</a></dd></div>
+            <div><dt>视频来源</dt><dd><a href="https://x.com/onlydubsX/status/2123034922105385208">Dubs · @onlydubsX</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="Adin Ross 游戏直播片段观看入口">
+            <a class="play primary" href="https://x.com/yuk51440527926/status/2123407192237937094">在 X 观看视频 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/night-driving-obstacle.webp" width="1280" height="720" alt="夜间驾驶界面显示车辆与道路上的蓝色行驶轨迹">
+        </picture>
+        <div class="details">
+          <p class="kind">辅助驾驶演示</p>
+          <h2>夜间驾驶绕过倒树枝</h2>
+          <p class="summary">夜间道路被一根大树枝挡住。视频交替展示车前实景和车机可视化，记录车辆倒车调整并绕开障碍的过程。</p>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/TruthTom">TruthTom · @TruthTom</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="夜间驾驶绕过倒树枝观看入口">
+            <a class="play primary" href="https://x.com/TruthTom/status/2124320271712624845">在 X 观看视频 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/designed-to-scale.webp" width="1280" height="720" alt="交互课程中展示多台服务器的负载均衡示意图">
+        </picture>
+        <div class="details">
+          <p class="kind">交互学习演示</p>
+          <h2>Designed to Scale</h2>
+          <p class="summary">用交互图解学习系统设计。演示展示了纵向与横向扩展、负载均衡和存储引擎等课程。</p>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/DilumSanjaya">Dilum Sanjaya · @DilumSanjaya</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="Designed to Scale观看入口">
+            <a class="play primary" href="https://x.com/DilumSanjaya/status/2122373063560110320">在 X 观看视频 <span aria-hidden="true">↗</span></a>
+            <a class="play" href="https://designed-to-scale.vercel.app/">在线体验 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/byte-sized-algorithms.webp" width="1280" height="720" alt="交互课程中用立体方块演示栈的操作">
+        </picture>
+        <div class="details">
+          <p class="kind">交互学习演示</p>
+          <h2>Byte-Sized Algorithms</h2>
+          <p class="summary">把数据结构和算法做成可操作的动画。演示展示了栈、时间复杂度和分治策略等课程。</p>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/DilumSanjaya">Dilum Sanjaya · @DilumSanjaya</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="Byte-Sized Algorithms观看入口">
+            <a class="play primary" href="https://x.com/DilumSanjaya/status/2124547118220316851">在 X 观看视频 <span aria-hidden="true">↗</span></a>
+            <a class="play" href="https://byte-sized-algorithms.vercel.app/">在线体验 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/riemann-hypothesis.webp" width="1280" height="720" alt="以阶梯图呈现随数字增大而累积的质数数量">
+        </picture>
+        <div class="details">
+          <p class="kind">数学科普</p>
+          <h2>十分钟看懂黎曼猜想</h2>
+          <p class="summary">从质数分布讲起，用数字排列和图表解释黎曼猜想，以及证明这一猜想可能带来的意义。</p>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/holdonyourrope">大表哥 · @holdonyourrope</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="十分钟看懂黎曼猜想观看入口">
+            <a class="play primary" href="https://x.com/holdonyourrope/status/2124452922197225565">在 X 观看视频 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/desert-tunnel-animation.webp" width="1280" height="720" alt="郊狼举着长柄滚筒，站在红岩峭壁上画出的隧道旁">
+        </picture>
+        <div class="details">
+          <p class="kind">AI 动画短片</p>
+          <h2>郊狼的沙漠隧道</h2>
+          <p class="summary">郊狼在红岩峭壁上画了一条假隧道，一场沙漠追逐就此开始。发布者称短片使用了 Opus 5.5 和 Seedance 2.5。</p>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/itsshara_ai">Shara · @itsshara_ai</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="郊狼的沙漠隧道观看入口">
+            <a class="play primary" href="https://x.com/itsshara_ai/status/2124695716396507469">在 X 观看短片 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/claude-pelican-1.webp" width="1280" height="720" alt="岩壁画风格的鹈鹕正在骑自行车">
+        </picture>
+        <div class="details">
+          <p class="kind">仿发布短片</p>
+          <h2>Claude Pelican 1</h2>
+          <p class="summary">kirill sh 分享了一支用 Opus Next 制作的仿发布片，为一个只生成骑自行车的鹈鹕 SVG 的虚构模型做宣传。</p>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/shneural">kirill sh · @shneural</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="Claude Pelican 1观看入口">
+            <a class="play primary" href="https://x.com/shneural/status/2125658847323017291">在 X 观看视频 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/jensen-huang-meme-song.webp" width="1280" height="720" alt="黄仁勋坐在一排服务器之间">
+        </picture>
+        <div class="details">
+          <p class="kind">音乐短片</p>
+          <h2>黄仁勋迷因歌曲</h2>
+          <p class="summary">这支以黄仁勋为主角的迷因音乐视频，从机房镜头切入，穿插英伟达园区和戏仿新闻字幕。</p>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/sithdaddyx">Sith Daddy · @sithdaddyx</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="黄仁勋迷因歌曲观看入口">
+            <a class="play primary" href="https://x.com/sithdaddyx/status/2125976563418280426">在 X 观看视频 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/death-chess-short.webp" width="1280" height="720" alt="披着斗篷的死神端着棋盘，站在一名办公室职员身旁">
+        </picture>
+        <div class="details">
+          <p class="kind">动画短片</p>
+          <h2>死神的棋局</h2>
+          <p class="summary">一位披着斗篷的死神带着棋盘出现在不同人的生活里。短片从婴儿房切到办公室，把一盘棋放进了不同的人生阶段。</p>
+          <dl>
+            <div><dt>分享</dt><dd><a href="https://x.com/Domingortiz">Domingo Ortiz</a></dd></div>
+            <div><dt>视频来源</dt><dd><a href="https://x.com/Raclure03">@Raclure03</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="死神的棋局观看入口">
+            <a class="play primary" href="https://x.com/Domingortiz/status/2125714600394109412">在 X 观看短片 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/the-little-prince.webp?v=2" width="1280" height="720" alt="小王子站在草地上的木桥上，望向远方的云海">
+        </picture>
+        <div class="details">
+          <p class="kind">3D 游戏演示</p>
+          <h2>小王子：星辰之旅</h2>
+          <p class="original" lang="en">The Little Prince: Across the Stars</p>
+          <p class="summary">Sac 用 Claude Opus 5.5、Tripo 和 Blender，把《小王子》里的星际旅行做成了一款可以探索不同星球的 3D 剧情游戏。</p>
+          <dl>
+            <div><dt>原作</dt><dd><a href="https://x.com/Saccc_c">Sac · @Saccc_c</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="小王子：星辰之旅观看与体验">
+            <a class="play primary" href="https://x.com/Saccc_c/status/2109962425512734739">在 X 观看演示 <span aria-hidden="true">↗</span></a>
+            <a class="play" href="https://littleprince.dev/">在线体验游戏 <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry">
+        <picture>
+          <img src="./assets/the-last-boring-slide.webp" width="1280" height="720" alt="一艘被锚链拴住的纸船，身后一道海浪沿着指数曲线陡然升起。">
+        </picture>
+        <div class="details">
+          <p class="kind">互动演示</p>
+          <h2>最后一张无聊的幻灯片</h2>
+          <p class="original" lang="en">The Last Boring Slide</p>
+          <p class="summary">当 AI 开始研发下一代 AI，变化会有多快？这场视觉演讲用纸船、多米诺骨牌和一束偏离目标的激光，讨论技术加速与 AI 对齐。</p>
+          <dl>
+            <div><dt>原作</dt><dd><a href="https://x.com/fluxxrider">Nikita · @fluxxrider</a></dd></div>
+            <div><dt>翻译整理</dt><dd><a href="https://github.com/wangruofeng">@wangruofeng</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
+          </dl>
+          <nav aria-label="选择播放语言">
+            <a class="play primary" href="./watch/the-last-boring-slide/zh/" hreflang="zh-CN">播放简体中文版 <span aria-hidden="true">↗</span></a>
+            <a class="play" href="./watch/the-last-boring-slide/en/" hreflang="en">播放英文原版 <span aria-hidden="true">↗</span></a>
+          </nav>
+          <p class="hint">打开后按 A 自动播放，或用方向键翻页。</p>
+        </div>
+      </article>
+    </div>
   </main>
 </body>
 </html>
