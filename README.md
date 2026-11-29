@@ -8,6 +8,9 @@
 
 《The Last Boring Slide》由 Nikita（[@fluxxrider](https://x.com/fluxxrider)）创作，简体中文版由 @wangruofeng 翻译整理。两个版本的独立 HTML 位于 `site/watch/the-last-boring-slide/`。
 
+- [观看简体中文版](https://ai-videos.wangruofeng007.com/watch/the-last-boring-slide/zh/)
+- [观看英文原版](https://ai-videos.wangruofeng007.com/watch/the-last-boring-slide/en/)
+
 ## 本地预览与维护
 
 运行 `python3 -m http.server 8000 --directory site`，然后打开 `http://localhost:8000`。演示页面需要支持 WebGL 2 的浏览器。
