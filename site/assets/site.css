@@ -1,0 +1,34 @@
+:root { color-scheme: dark; --base: #0b1118; --panel: #121c27; --line: #273647; --text: #f2f6fc; --muted: #a7b6c9; --accent: #9de4ff; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--base); color: var(--text); font: 16px/1.65 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+a { color: var(--accent); text-underline-offset: .24em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.shell { width: min(1240px, calc(100% - 56px)); margin-inline: auto; }
+.masthead { border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; justify-content: space-between; min-height: 66px; }
+.brand { font-weight: 760; color: var(--text); text-decoration: none; }
+.quiet { color: var(--muted); }
+main { padding-block: clamp(38px, 7vw, 88px) 68px; }
+h1, h2, p, dl, dd { margin: 0; }
+h1 { font-size: clamp(2.4rem, 5vw, 4.3rem); letter-spacing: -.045em; line-height: 1.12; }
+.intro { color: var(--muted); margin-top: 14px; }
+.entry { margin-top: 38px; display: grid; grid-template-columns: 1.15fr 1fr; overflow: hidden; border: 1px solid var(--line); background: var(--panel); border-radius: 14px; }
+picture { display: grid; background: #091522; align-items: center; }
+img { width: 100%; height: auto; display: block; }
+.details { padding: clamp(24px, 4vw, 49px); }
+.kind { color: var(--accent); font-size: .88rem; font-weight: 650; }
+h2 { margin-top: 8px; font-size: clamp(1.55rem, 2.5vw, 2.4rem); line-height: 1.23; letter-spacing: -.035em; }
+.original, .hint, dt { color: var(--muted); }
+.original { margin-top: 5px; }
+.summary { margin-top: 18px; }
+dl { margin-block: 18px 21px; font-size: .9rem; }
+dl div { display: flex; gap: 12px; }
+dt { min-width: 4em; }
+nav { display: flex; flex-wrap: wrap; gap: 10px; }
+.play { padding: 8px 12px; border: 1px solid #50667d; border-radius: 7px; color: var(--text); font-size: .9rem; font-weight: 650; text-decoration: none; }
+.play:hover { background: #223447; }
+.primary { color: #092332; background: var(--accent); border-color: var(--accent); }
+.primary:hover { background: #c0edff; }
+.hint { margin-top: 11px; font-size: .8rem; }
+@media (max-width: 860px) { .entry { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .shell { width: calc(100% - 32px); } .entry { margin-top: 26px; } .details { padding: 22px 18px; } }
