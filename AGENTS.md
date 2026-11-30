@@ -1,6 +1,6 @@
-# AI 视频收藏
+# Videos
 
-AI 视频收藏站，纯静态页面，线上地址 <https://ai-videos.wangruofeng007.com/>。没有构建步骤、依赖和测试。
+Videos 主要收藏 AI 视频，也精选 X 上的爆款视频。站点使用纯静态页面，线上地址 <https://videos.wangruofeng007.com/>。没有构建步骤、依赖和测试。
 
 ## 运行
 

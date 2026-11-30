@@ -1,8 +1,8 @@
-# AI 视频收藏
+# Videos
 
-收录 AI 主题视频和可在浏览器播放的交互演示。
+主要收藏 AI 视频，也精选 X 上的爆款视频。部分 AI 作品提供可在浏览器中播放的交互演示或中文译版。
 
-网站地址为 [ai-videos.wangruofeng007.com](https://ai-videos.wangruofeng007.com/)。
+网站地址为 [videos.wangruofeng007.com](https://videos.wangruofeng007.com/)。
 
 ## 收录内容
 
@@ -10,8 +10,8 @@
 
 站内托管的演示是《The Last Boring Slide》：由 Nikita（[@fluxxrider](https://x.com/fluxxrider)）创作，简体中文版由 @wangruofeng 翻译整理。两个版本是互相独立的单文件 HTML，位于 `site/watch/the-last-boring-slide/`。
 
-- [观看简体中文版](https://ai-videos.wangruofeng007.com/watch/the-last-boring-slide/zh/)
-- [观看英文原版](https://ai-videos.wangruofeng007.com/watch/the-last-boring-slide/en/)
+- [观看简体中文版](https://videos.wangruofeng007.com/watch/the-last-boring-slide/zh/)
+- [观看英文原版](https://videos.wangruofeng007.com/watch/the-last-boring-slide/en/)
 
 ## 本地预览与维护
 
