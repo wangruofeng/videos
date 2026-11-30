@@ -17,7 +17,7 @@
 
 运行 `python3 -m http.server 8000 --directory site`，然后打开 `http://localhost:8000`。演示页面需要支持 WebGL 2 的浏览器。
 
-新增条目时，将 1280×720 的 WebP 封面放到 `site/assets/`，在 `site/index.html` 的 `.video-grid` 内复制一个 `article.entry`，替换封面、类别、标题、简介、来源署名、收录日期和播放链接，并把该条目的 `nav` `aria-label` 改成不重复的名称。播放链接可以指向站外视频，也可以指向放在 `site/watch/<slug>/` 的演示。卡片按页面宽度自动分为一到三列。原作及其内嵌素材的权利归各权利人所有。
+新增条目时，将 1280×720 的 WebP 封面放到 `site/assets/`，在 `site/index.html` 的 `.video-grid` 内复制一个 `article.entry`，用 data-category 指定主题分组，筛选按钮和结果数量会自动更新。data-featured 仅放在本期精选的一张卡片上。替换封面、类别、标题、简介、来源署名、收录日期和播放链接，并把该条目的 `nav` `aria-label` 改成不重复的名称。播放链接可以指向站外视频，也可以指向放在 `site/watch/<slug>/` 的演示。作品列表采用封面在上的卡片网格，随屏幕宽度显示两至四列。原作及其内嵌素材的权利归各权利人所有。
 
 ## 部署
 
