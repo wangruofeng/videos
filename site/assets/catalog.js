@@ -250,43 +250,54 @@ dialog.addEventListener('keydown', event => {
   if (event.key === 'ArrowRight') stepDetail(1);
 });
 
-// 精选只在手动选择时切换，阅读时画面保持静止。
+// 所有精选文案共用网格行，让浏览器按当前宽度为最高的标题和简介预留空间。
+const backdrop = feature.querySelector('.backdrop');
+const spotlight = feature.querySelector('.spotlight');
 const stills = feature.querySelector('.stills');
-function showPick(index) {
-  currentPick = (index + picks.length) % picks.length;
-  const entry = picks[currentPick];
-  const image = entry.card.querySelector('img').cloneNode();
+const actions = element('div', 'actions');
+const slides = picks.map(({card, title, kind}, index) => {
+  const image = card.querySelector('img').cloneNode();
   image.alt = '';
-  image.fetchPriority = 'high';
-  if (entry.card.hasAttribute('data-subtitled')) image.classList.add('subtitled');
-  feature.querySelector('.backdrop').replaceChildren(image);
+  const button = element('button', 'still');
+  button.title = title;
+  button.setAttribute('aria-label', '精选：' + title);
+  button.append(image.cloneNode());
+  button.onclick = () => showPick(index);
+  stills.append(button);
+
+  if (index === 0) image.fetchPriority = 'high';
+  if (card.hasAttribute('data-subtitled')) image.classList.add('subtitled');
+  backdrop.append(image);
+
+  const copy = element('div', 'pick-copy');
   const label = element('div', 'feature-label');
   const award = element('span', 'award');
   award.append(icon('laurel'), '本期精选', icon('laurel'));
-  label.append(award, entry.kind);
-  const heading = element('h2', entry.title.length > 8 ? 'long' : '', entry.title);
-  if (entry.card.querySelector('h2').lang === 'en') heading.lang = 'en';
+  label.append(award, kind);
+  const heading = element('h2', title.length > 8 ? 'long' : '', title);
+  if (card.querySelector('h2').lang === 'en') heading.lang = 'en';
+  copy.append(label, heading, card.querySelector('.summary').cloneNode(true));
+  spotlight.append(copy);
+  return {image, copy, button};
+});
+spotlight.append(actions);
+
+function showPick(index) {
+  currentPick = (index + picks.length) % picks.length;
+  const entry = picks[currentPick];
+  slides.forEach(({image, copy, button}, i) => {
+    const active = i === currentPick;
+    image.classList.toggle('active', active);
+    copy.setAttribute('aria-hidden', String(!active));
+    button.setAttribute('aria-pressed', String(active));
+  });
   const info = element('button', 'info');
   info.title = '作品详情';
   info.setAttribute('aria-label', info.title);
   info.append(icon('info'));
   info.onclick = () => showDetails(entry, picks);
-  const actions = element('div', 'actions');
-  actions.append(watchControl(entry), saveButton(entry), info);
-  feature.querySelector('.spotlight').replaceChildren(label, heading,
-    entry.card.querySelector('.summary').cloneNode(true), actions);
-  [...stills.children].forEach((button, i) => button.setAttribute('aria-pressed', String(i === currentPick)));
+  actions.replaceChildren(watchControl(entry), saveButton(entry), info);
 }
-picks.forEach(({title, card}, index) => {
-  const button = element('button', 'still');
-  button.title = title;
-  button.setAttribute('aria-label', '精选：' + title);
-  const image = card.querySelector('img').cloneNode();
-  image.alt = '';
-  button.append(image);
-  button.onclick = () => showPick(index);
-  stills.append(button);
-});
 if (picks.length) {
   showPick(0);
   stills.parentElement.hidden = picks.length < 2;

@@ -127,44 +127,47 @@ svg {
 .backdrop, .backdrop::after { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none }
 .backdrop img {
   position: absolute; right: 0; top: 0; width: 78%; height: 100%;
-  object-position: 50% 35%;
+  object-fit: cover; object-position: 50% 35%;
   mask-image: linear-gradient(to right, transparent, black 34%);
   filter: brightness(1.08);
-  animation: develop .55s ease-out;
+  opacity: 0; transition: opacity .36s ease-in-out;
 }
+.backdrop img.active { opacity: 1 }
 .backdrop::after {
   content: ""; z-index: 0;
   background:
     linear-gradient(180deg, #040508ce, #04050860 15%, transparent 33%, transparent 56%, #0c0d0f40 70%, #0c0d0f 100%),
     linear-gradient(90deg, #0c0d0f 0%, #0c0d0fee 18%, #0c0d0f9e 34%, transparent 60%);
 }
-@keyframes develop { from { opacity: .6; transform: scale(1.018) } }
 .stage {
   min-height: clamp(464px, 36.5vw, 670px);
   display: flex; align-items: flex-end; justify-content: space-between;
   padding: calc(var(--nav) + 48px) 0 clamp(42px, 3.9vw, 74px); gap: 20px;
 }
-.spotlight { width: min(46%, 620px) }
+.spotlight { width: min(46%, 620px); min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) }
+.pick-copy { display: contents }
+.pick-copy[aria-hidden="true"] { visibility: hidden }
 .backdrop .subtitled { mask-image: linear-gradient(116deg, transparent 34%, black 56%) }
-.feature-label { gap: 15px; font-size: 14px; color: #e3e3e6; font-weight: 500 }
+.feature-label { grid-area: 1 / 1; gap: 15px; font-size: 14px; color: #e3e3e6; font-weight: 500 }
 .award { font-size: 14px; color: var(--lime); gap: 3px; font-weight: 650; letter-spacing: .08em }
 .award svg { width: 16px; height: 25px }
 .award svg:last-child { transform: scaleX(-1) }
 .award::after { content: ""; width: 1px; height: 14px; background: #fff5; margin-left: 12px }
 .spotlight h2 {
-  font-size: clamp(48px, 5vw, 86px); font-weight: 700;
-  line-height: 1.18; letter-spacing: -.045em; margin: 20px 0;
+  grid-area: 2 / 1; display: flex; align-items: center; overflow-wrap: anywhere;
+  font-size: clamp(48px, 5vw, 76px); font-weight: 700;
+  line-height: 1.18; letter-spacing: -.045em; margin: 10px 0 16px;
 }
 .spotlight h2.long { font-size: clamp(30px, 3.6vw, 64px) }
 .spotlight h2:lang(en) {
   font-size: clamp(88px, 7.65vw, 140px); line-height: 1.06;
-  font-weight: 680; letter-spacing: -.068em; word-spacing: .033em; margin: 10px 0 16px -.045em;
+  font-weight: 680; letter-spacing: -.068em; word-spacing: .033em; margin-left: -.045em;
 }
 .spotlight .summary {
-  max-width: 28em; font-size: clamp(15px, 1.11vw, 18px); color: #d3d4d9;
+  grid-area: 3 / 1; max-width: 31em; font-size: clamp(15px, 1.11vw, 18px); color: #d3d4d9;
   line-height: 1.8; text-wrap: balance; text-shadow: 0 1px 4px #0005;
 }
-.actions { gap: 12px; margin-top: 30px }
+.actions { grid-area: 4 / 1; gap: 12px; margin-top: 30px }
 .actions :is(button, .play) { height: 48px }
 .actions :is(.save, .info), .reel > button, .dialog-bar button {
   background: #ffffff13; border: 1px solid #ffffff2b; backdrop-filter: blur(10px);
@@ -188,7 +191,7 @@ svg {
 }
 .still img { height: 100%; border-radius: inherit }
 .still[aria-pressed="true"] { outline: 2px solid var(--lime); outline-offset: 3px; opacity: 1 }
-.still:hover, .still:focus-visible { opacity: 1; transform: translateY(-3px) }
+.still:hover, .still:focus-visible { opacity: 1 }
 .still:focus-visible { outline-color: white }
 
 /* 目录 */
