@@ -4,23 +4,62 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="若风的视频收藏。主要收藏 AI 视频，也精选 X 上的爆款视频。">
-  <meta name="theme-color" content="#211e1c">
+  <meta name="theme-color" content="#0c0d0f">
   <title>Videos · 若风</title>
   <link rel="canonical" href="https://videos.wangruofeng007.com/">
-  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48">
-  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" sizes="any">
-  <script src="./assets/theme.js"></script>
-  <link rel="stylesheet" href="./assets/site.css">
-  <script defer src="./assets/catalog.js"></script>
+  <link rel="icon" href="./favicon.ico?v=96fe873f" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="./favicon.svg?v=96fe873f" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="./favicon-16.png?v=96fe873f" type="image/png" sizes="16x16">
+  <link rel="icon" href="./favicon-32.png?v=96fe873f" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=96fe873f" sizes="180x180">
+  <link rel="preload" href="./assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="./assets/theme.js?v=3"></script>
+  <link rel="stylesheet" href="./assets/site.css?v=7">
+  <script defer src="./assets/catalog.js?v=5"></script>
 </head>
-<body>
+<body id="top">
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="i-reload" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6.3M20 4v7h-7"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4.6A2 2 0 0 1 8 2.9l12.2 7.4a2 2 0 0 1 0 3.4L8 21.1A2 2 0 0 1 5 19.4z"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.6L5 21Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5m0-9v.5"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><g fill="currentColor" stroke="none">
+      <rect x="2" y="2" width="8.5" height="8.5" rx="1.8"/><rect x="13.5" y="2" width="8.5" height="8.5" rx="1.8"/>
+      <rect x="2" y="13.5" width="8.5" height="8.5" rx="1.8"/><rect x="13.5" y="13.5" width="8.5" height="8.5" rx="1.8"/>
+    </g></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path stroke-width="2.3" d="M3 5h2m5 0h11M3 12h2m5 0h11M3 19h2m5 0h11"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M3 6h12M3 12h8M3 18h5M18 5v15m-4-4 4 4 4-4"/></symbol>
+    <symbol id="i-laurel" viewBox="0 0 16 26" fill="currentColor" stroke="none">
+      <path d="M15 25C6 23 2 15 5 7 3 17 9 22 15 24ZM4 8Q3 3 10 1 9 6 4 8ZM4 12Q0 10 1 5 4 7 4 12ZM4 16Q0 15 0 11 3 12 4 16ZM7 21Q2 21 1 17 5 17 7 21ZM13 24Q7 26 5 22 9 21 13 24ZM5 12Q4 8 9 7 8 11 5 12ZM6 17Q4 14 8 11 9 15 6 17ZM9 20Q6 17 10 15 11 18 9 20ZM13 23Q10 22 12 18 14 20 13 23Z"/>
+    </symbol>
+  </svg>
   <header class="masthead">
     <div class="shell bar">
-      <a class="brand" href="./">
-        <img class="brand-mark" src="./assets/logo.svg" width="32" height="32" alt="">
-        Videos
+      <a class="brand" href="./" aria-label="Videos · 若风的视频收藏馆">
+        <img src="./assets/logo.svg?v=b6f1d0a2" width="36" height="32" alt="">Videos
       </a>
+      <nav class="pages" aria-label="浏览" hidden>
+        <button id="discover" aria-pressed="true">发现</button>
+        <button id="later" aria-pressed="false"><svg aria-hidden="true"><use href="#i-save"/></svg>稍后看<span hidden></span></button>
+      </nav>
       <div class="header-actions">
+        <button id="search-open" aria-label="打开搜索" hidden><svg aria-hidden="true"><use href="#i-search"/></svg></button>
+        <div class="search" hidden>
+          <label for="query"><svg aria-hidden="true"><use href="#i-search"/></svg></label>
+          <input id="query" type="search" autocomplete="off" aria-keyshortcuts="/" aria-label="搜索作品、作者或关键词" placeholder="搜索作品、作者…">
+          <kbd>/</kbd>
+          <button id="clear" aria-label="清空搜索" hidden><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+          <button id="cancel">取消</button>
+        </div>
+        <button id="theme-toggle" type="button" aria-label="切换主题" hidden>
+          <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+          <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14A8.8 8.8 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
+        </button>
         <nav class="site-links" aria-label="站外链接">
           <a href="https://github.com/wangruofeng/videos" aria-label="Videos 的 GitHub 仓库">
             <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.16-.89-1.16-.73-.5.05-.49.05-.49.81.06 1.23.82 1.23.82.72 1.23 1.88.87 2.34.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.96 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.7 7.7 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.08-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49l-.01 2.32c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
@@ -29,28 +68,352 @@
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18.9 2h3.3l-7.21 8.24L23.5 22h-6.66l-5.22-6.83L5.64 22H2.33l7.75-8.86L1.92 2h6.83l4.72 6.24L18.9 2Zm-1.16 17.93h1.83L7.75 3.96H5.79l11.95 15.97Z"/></svg>
           </a>
         </nav>
-        <button id="theme-toggle" type="button" aria-label="切换主题" hidden>
-          <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-          <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14A8.8 8.8 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/></svg>
-        </button>
       </div>
     </div>
   </header>
-  <main class="shell">
-    <div class="collection-head">
-      <div><h1>视频收藏馆</h1><p class="intro">若风收藏的 AI 影像与 X 热门视频。</p></div>
-    </div>
-    <section class="feature" hidden aria-label="本期精选"></section>
-    <div class="toolbar" hidden>
-      <div class="filters" role="group" aria-label="按主题筛选"></div>
-      <div class="result-tools">
-        <label class="search" hidden><span aria-hidden="true">⌕</span><input type="search" placeholder="搜索作品、作者或关键词" aria-label="搜索作品、作者或关键词"></label>
-        <output aria-live="polite"></output>
+  <main>
+    <h1 class="sr-only">若风的视频收藏馆</h1>
+    <section class="feature" aria-label="本期精选" hidden>
+      <div class="backdrop"></div>
+      <div class="shell stage">
+        <div class="spotlight" aria-live="polite"></div>
+        <div class="reel" role="group" aria-label="切换精选作品">
+          <button aria-label="上一部精选"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+          <div class="stills"></div>
+          <button aria-label="下一部精选"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+        </div>
       </div>
-    </div>
-    <div class="empty" hidden><p>没有找到匹配的作品</p><button type="button">查看全部作品</button></div>
+    </section>
+    <div class="shell">
+      <div class="context" hidden><h2></h2><p></p></div>
+      <div class="toolbar" hidden>
+        <div class="filters" role="group" aria-label="按主题筛选"></div>
+        <div class="tools">
+          <label class="sort" title="排序方式">
+            <svg aria-hidden="true"><use href="#i-sort"/></svg>
+            <select aria-label="排序方式">
+              <option value="newest">最新收录</option>
+              <option value="oldest">最早收录</option>
+              <option value="shuffle">随机排序</option>
+            </select>
+          </label>
+          <div class="views" role="group" aria-label="显示方式">
+            <button data-view="grid" aria-label="网格视图" title="网格视图"><svg aria-hidden="true"><use href="#i-grid"/></svg></button>
+            <button data-view="list" aria-label="列表视图" title="列表视图"><svg aria-hidden="true"><use href="#i-list"/></svg></button>
+          </div>
+        </div>
+        <output class="sr-only" aria-live="polite"></output>
+      </div>
+      <div class="empty" hidden><p></p><button>查看全部作品</button></div>
     <div class="video-grid">
-      <article class="entry" data-category="动画与影视">
+      <article class="entry" data-category="模型评测 动画与影视" data-featured="3" data-subtitled data-duration="0:58" data-ratio="12/5">
+        <picture>
+          <img src="./assets/astra-lanshu-5869.webp" width="1280" height="720" alt="水下的鲲睁着金色眼睛">
+        </picture>
+        <div class="details">
+          <p class="kind">GPT-6.3 Astra</p>
+          <h2>庄子《逍遥游》</h2>
+          <p class="summary">镜头从鲲的眼睛拉远，海水中浮现出巨大的身躯。岚叔用代码渲染海浪、羽翼和体积云，连配乐与环境音也由代码合成。</p>
+          <details><summary>出处与收录信息</summary>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/lanshu/status/2131498828822085869">岚叔 · @lanshu</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-12-12">2026-12-12</time></dd></div>
+          </dl></details>
+          <nav aria-label="庄子《逍遥游》观看入口">
+            <a class="play primary" href="https://x.com/lanshu/status/2131498828822085869">在 X 打开</a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry" data-category="模型评测 动画与影视" data-duration="3:58">
+        <picture>
+          <img src="./assets/astra-bravebass-6142.webp" width="1280" height="720" alt="雨窗上的日文歌名与城市灯火">
+        </picture>
+        <div class="details">
+          <p class="kind">GPT-6.3 Astra</p>
+          <h2>雨夜里的《四拍目の君》</h2>
+          <p class="summary">收音机亮起红灯，窗外的城市灯火在雨水里拖出长长的倒影。イエネコ 第一次尝试 AI 作曲，花了约十分钟做出歌曲和 MV。</p>
+          <details><summary>出处与收录信息</summary>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/bravebass/status/2131555045951066142">イエネコ · @bravebass</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-12-12">2026-12-12</time></dd></div>
+          </dl></details>
+          <nav aria-label="雨夜里的《四拍目の君》观看入口">
+            <a class="play primary" href="https://x.com/bravebass/status/2131555045951066142">在 X 打开</a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry" data-category="模型评测 知识与技术" data-duration="0:38">
+        <picture>
+          <img src="./assets/astra-0x00b1-9600.webp" width="1280" height="720" alt="黑白波形中穿过一道红线">
+        </picture>
+        <div class="details">
+          <p class="kind">GPT-6.3 Astra</p>
+          <h2>64 KiB 的 ARM 汇编动画</h2>
+          <p class="summary">红日从黑白线条组成的山脊升起，转眼又悬在街道尽头。Allen Goodman 让模型用 ARM 汇编为 M5 写下这段演示。</p>
+          <details><summary>出处与收录信息</summary>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/0x00B1/status/2131492760255369600">Allen Goodman · @0x00B1</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-12-12">2026-12-12</time></dd></div>
+          </dl></details>
+          <nav aria-label="64 KiB 的 ARM 汇编动画观看入口">
+            <a class="play primary" href="https://x.com/0x00B1/status/2131492760255369600">在 X 打开</a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry" data-category="模型评测 游戏与模拟" data-duration="0:30">
+        <picture>
+          <img src="./assets/astra-theo-7127.webp" width="1280" height="720" alt="深海中的蓝色发光海兽">
+        </picture>
+        <div class="details">
+          <p class="kind">GPT-6.3 Astra</p>
+          <h2>Slopwater 深海探险</h2>
+          <p class="summary">发光的海兽从暗处游近，蓝色光带勾勒出它的轮廓。Theo 展示了继 Fishslop 之后做的另一款浏览器游戏。</p>
+          <details><summary>出处与收录信息</summary>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/theo/status/2131472985521607127">Theo - t3.gg · @theo</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-12-12">2026-12-12</time></dd></div>
+          </dl></details>
+          <nav aria-label="Slopwater 深海探险观看入口">
+            <a class="play primary" href="https://x.com/theo/status/2131472985521607127">在 X 打开</a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry" data-category="模型评测 动画与影视" data-duration="0:24">
+        <picture>
+          <img src="./assets/astra-miramusic_ai-2152.webp" width="1280" height="720" alt="蓝色舞者剪影与错位的彩条">
+        </picture>
+        <div class="details">
+          <p class="kind">GPT-6.3 Astra</p>
+          <h2>给舞蹈视频剪出漫画节奏</h2>
+          <p class="summary">MiraMusic 给模型一段舞蹈和一个参考视频链接。五分钟后，舞者身边多了跟着节奏跳出的彩色大字和像素爱心。</p>
+          <details><summary>出处与收录信息</summary>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/MiraMusic_AI/status/2131577164231512152">MiraMusic · @MiraMusic_AI</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-12-12">2026-12-12</time></dd></div>
+          </dl></details>
+          <nav aria-label="给舞蹈视频剪出漫画节奏观看入口">
+            <a class="play primary" href="https://x.com/MiraMusic_AI/status/2131577164231512152">在 X 打开</a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry" data-category="模型评测 动画与影视" data-duration="1:00" data-ratio="160/67">
+        <picture>
+          <img src="./assets/astra-dimillian-1921.webp" width="1280" height="720" alt="从地面望向阳光下的建筑">
+        </picture>
+        <div class="details">
+          <p class="kind">GPT-6.3 Astra</p>
+          <h2>在 Blender 里重建伦敦水晶宫</h2>
+          <p class="summary">Thomas Ricouard 用 Blender 重现已经消失的伦敦水晶宫，还借这段动画测试了模型对视频和声音的理解。</p>
+          <details><summary>出处与收录信息</summary>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/Dimillian/status/2131468152685121921">Thomas Ricouard · @Dimillian</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-12-12">2026-12-12</time></dd></div>
+          </dl></details>
+          <nav aria-label="在 Blender 里重建伦敦水晶宫观看入口">
+            <a class="play primary" href="https://x.com/Dimillian/status/2131468152685121921">在 X 打开</a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry" data-category="模型评测 游戏与模拟" data-duration="0:50">
+        <picture>
+          <img src="./assets/astra-pter-9562.webp" width="1280" height="720" alt="鱼群与水母游过珊瑚礁">
+        </picture>
+        <div class="details">
+          <p class="kind">GPT-6.3 Astra</p>
+          <h2>可以接管一条鱼的海洋模拟器</h2>
+          <p class="summary">水母漂过珊瑚礁，鱼群在海带林间穿梭。Peter Vidani 让玩家可以切换控制不同生物，现实中的一小时相当于海底的一个月。</p>
+          <details><summary>出处与收录信息</summary>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/pter/status/2131511624758669562">Peter Vidani · @pter</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-12-12">2026-12-12</time></dd></div>
+          </dl></details>
+          <nav aria-label="可以接管一条鱼的海洋模拟器观看入口">
+            <a class="play primary" href="https://x.com/pter/status/2131511624758669562">在 X 打开</a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry" data-category="模型评测 知识与技术" data-duration="1:30" data-ratio="2/1">
+        <picture>
+          <img src="./assets/astra-themoustafa_-2370.webp" width="1280" height="720" alt="梅西带球面对多名埃及队球员">
+        </picture>
+        <div class="details">
+          <p class="kind">GPT-6.3 Astra</p>
+          <h2>回看梅西进球，埃及队漏掉了谁？</h2>
+          <p class="summary">Moustafa 把进球录像交给模型，请它逐个给防守球员打分，再用箭头和回放讲解防线在哪里出了问题。</p>
+          <details><summary>出处与收录信息</summary>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/TheMoustafa_/status/2131471102853722370">Moustafa Elhadary · @TheMoustafa_</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-12-12">2026-12-12</time></dd></div>
+          </dl></details>
+          <nav aria-label="回看梅西进球，埃及队漏掉了谁？观看入口">
+            <a class="play primary" href="https://x.com/TheMoustafa_/status/2131471102853722370">在 X 打开</a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry" data-category="模型评测 动画与影视" data-featured="5" data-duration="2:03" data-ratio="2/1">
+        <picture>
+          <img src="./assets/astra-petergostev-8660.webp" width="1280" height="720" alt="雨中的渡轮与远处的城市天际线">
+        </picture>
+        <div class="details">
+          <p class="kind">GPT-6.3 Astra</p>
+          <h2>雨城里的一把红伞</h2>
+          <p class="summary">渡轮驶过灰蓝色的城市天际线，镜头切到斑马线上空，一把红伞在人群中格外醒目。Peter Gostev 用 C++ 讲了这个雨天的故事。</p>
+          <details><summary>出处与收录信息</summary>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/petergostev/status/2131526550495588660">Peter Gostev · @petergostev</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-12-12">2026-12-12</time></dd></div>
+          </dl></details>
+          <nav aria-label="雨城里的一把红伞观看入口">
+            <a class="play primary" href="https://x.com/petergostev/status/2131526550495588660">在 X 打开</a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry" data-category="模型评测 游戏与模拟" data-duration="0:51">
+        <picture>
+          <img src="./assets/astra-tokengremlin-6035.webp" width="1280" height="720" alt="红披风角色沿河畔小路奔向城堡">
+        </picture>
+        <div class="details">
+          <p class="kind">GPT-6.3 Astra</p>
+          <h2>装进一个 HTML 文件的城堡世界</h2>
+          <p class="summary">沿着向日葵花田旁的小路跑向风车和城堡。Token Gremlin 把整个三维世界放进一个不到 15 MB 的网页文件，打开浏览器就能玩。</p>
+          <details><summary>出处与收录信息</summary>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/TokenGremlin/status/2131553197080576035">Token Gremlin · @TokenGremlin</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-12-12">2026-12-12</time></dd></div>
+          </dl></details>
+          <nav aria-label="装进一个 HTML 文件的城堡世界观看入口">
+            <a class="play primary" href="https://x.com/TokenGremlin/status/2131553197080576035">在 X 打开</a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry" data-category="模型评测 动画与影视" data-duration="1:00" data-ratio="2/1">
+        <picture>
+          <img src="./assets/astra-studio_yebisu-7259.webp" width="1280" height="720" alt="逆光下沾满露水的草叶">
+        </picture>
+        <div class="details">
+          <p class="kind">GPT-6.3 Astra</p>
+          <h2>草叶上的露珠，完全由 C++ 渲染</h2>
+          <p class="summary">逆光下的草叶上挂着细小水珠。StudioYebisu 介绍，全片共 19 个镜头，用了约 3240 万个多边形，没有加入实拍素材。</p>
+          <details><summary>出处与收录信息</summary>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/studio_yebisu/status/2131579293029597259">StudioYebisu · @studio_yebisu</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-12-12">2026-12-12</time></dd></div>
+          </dl></details>
+          <nav aria-label="草叶上的露珠，完全由 C++ 渲染观看入口">
+            <a class="play primary" href="https://x.com/studio_yebisu/status/2131579293029597259">在 X 打开</a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry" data-category="模型评测 游戏与模拟" data-duration="0:57" data-ratio="1511/793">
+        <picture>
+          <img src="./assets/astra-mattshumer_-3013.webp" width="1280" height="720" alt="高楼之间的路口停着黄色汽车">
+        </picture>
+        <div class="details">
+          <p class="kind">GPT-6.3 Astra</p>
+          <h2>把城市街区变成破坏游乐场</h2>
+          <p class="summary">Matt Shumer 展示了一款用一次提示生成的破坏游戏。演示从车流穿梭的十字路口开始，原帖还附有试玩链接。</p>
+          <details><summary>出处与收录信息</summary>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/mattshumer_/status/2131474253505573013">Matt Shumer · @mattshumer_</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-12-12">2026-12-12</time></dd></div>
+          </dl></details>
+          <nav aria-label="把城市街区变成破坏游乐场观看入口">
+            <a class="play primary" href="https://x.com/mattshumer_/status/2131474253505573013">在 X 打开</a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry" data-category="模型评测 动画与影视" data-duration="1:00">
+        <picture>
+          <img src="./assets/astra-lexnlin-9407.webp" width="1280" height="720" alt="海边长廊与远处的圆顶">
+        </picture>
+        <div class="details">
+          <p class="kind">GPT-6.3 Astra</p>
+          <h2>海浪拍打着临海长廊</h2>
+          <p class="summary">Leon Lin 分享了这段海岸镜头。浪花沿着长廊翻涌，透过密集的金属框架，可以看到远处的圆顶建筑。</p>
+          <details><summary>出处与收录信息</summary>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/LexnLin/status/2131464827134759407">Leon Lin · @LexnLin</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-12-12">2026-12-12</time></dd></div>
+          </dl></details>
+          <nav aria-label="海浪拍打着临海长廊观看入口">
+            <a class="play primary" href="https://x.com/LexnLin/status/2131464827134759407">在 X 打开</a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry" data-category="模型评测 设计与产品" data-duration="2:52">
+        <picture>
+          <img src="./assets/astra-davis7-3628.webp" width="1280" height="720" alt="雕花金属箱的局部特写">
+        </picture>
+        <div class="details">
+          <p class="kind">GPT-6.3 Astra</p>
+          <h2>从一只机械箱开始的概念设计</h2>
+          <p class="summary">Ben Davis 用一只带有金属镶边和复杂纹饰的箱子开场。这是他系列演示的第一段，也是一个更大项目的早期构想。</p>
+          <details><summary>出处与收录信息</summary>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/davis7/status/2131482130106773628">Ben Davis · @davis7</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-12-12">2026-12-12</time></dd></div>
+          </dl></details>
+          <nav aria-label="从一只机械箱开始的概念设计观看入口">
+            <a class="play primary" href="https://x.com/davis7/status/2131482130106773628">在 X 打开</a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry" data-category="模型评测 游戏与模拟" data-duration="0:26">
+        <picture>
+          <img src="./assets/astra-rezait00-3501.webp" width="1280" height="720" alt="雾中的天线与钢架平台">
+        </picture>
+        <div class="details">
+          <p class="kind">GPT-6.3 Astra</p>
+          <h2>雾中的雷达站</h2>
+          <p class="summary">Rez 让模型制作一款写实风格的第一人称游戏，并为它剪一支预告片。开场镜头穿过薄雾中的钢架和大型天线。</p>
+          <details><summary>出处与收录信息</summary>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/RezAIT00/status/2131490871396663501">Rez · @RezAIT00</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-12-12">2026-12-12</time></dd></div>
+          </dl></details>
+          <nav aria-label="雾中的雷达站观看入口">
+            <a class="play primary" href="https://x.com/RezAIT00/status/2131490871396663501">在 X 打开</a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry" data-category="模型评测 游戏与模拟" data-duration="0:43">
+        <picture>
+          <img src="./assets/astra-tokengremlin-4256.webp" width="1280" height="720" alt="街道上的火光映在湿漉漉的路面上">
+        </picture>
+        <div class="details">
+          <p class="kind">GPT-6.3 Astra</p>
+          <h2>暴雨中的欧洲街巷</h2>
+          <p class="summary">燃烧的汽车照亮积水的路面，成群的丧尸从雾里涌出。作者介绍，场景中的 80 个原创模型由 Python 脚本在 Blender 中生成。</p>
+          <details><summary>出处与收录信息</summary>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/TokenGremlin/status/2131546330287784256">Token Gremlin · @TokenGremlin</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-12-12">2026-12-12</time></dd></div>
+          </dl></details>
+          <nav aria-label="暴雨中的欧洲街巷观看入口">
+            <a class="play primary" href="https://x.com/TokenGremlin/status/2131546330287784256">在 X 打开</a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry" data-category="知识与技术" data-duration="2:09">
+        <picture>
+          <img src="./assets/astra-openai-2389.webp" width="1280" height="720" alt="地球弧线上方的 GPT-6.3 Astra 标题">
+        </picture>
+        <div class="details">
+          <p class="kind">GPT-6.3 Astra</p>
+          <h2>OpenAI 发布短片</h2>
+          <p class="summary">从星空到地球边缘的一线微光，OpenAI 用 Astra 参与制作的发布视频介绍了模型在编程、视觉设计和专业工作中的应用。</p>
+          <details><summary>出处与收录信息</summary>
+          <dl>
+            <div><dt>发布者</dt><dd><a href="https://x.com/OpenAI/status/2131466959531442389">OpenAI · @OpenAI</a></dd></div>
+            <div><dt>收录时间</dt><dd><time datetime="2026-12-12">2026-12-12</time></dd></div>
+          </dl></details>
+          <nav aria-label="OpenAI 发布短片观看入口">
+            <a class="play primary" href="https://x.com/OpenAI/status/2131466959531442389">在 X 打开</a>
+            <a class="play" href="https://x.com/thsottiaux/status/2131634402371518654">Tibo 的用时提示技巧</a>
+          </nav>
+        </div>
+      </article>
+      <article class="entry" data-category="动画与影视" data-duration="0:21" data-ratio="160/67">
         <picture>
           <img src="./assets/opus-blender.webp" width="1280" height="720" alt="暗蓝色的雪地上，风雪掠过低矮的黑色身影">
         </picture>
@@ -64,11 +427,11 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-12-01">2026-12-01</time></dd></div>
           </dl></details>
           <nav aria-label="Opus 与 Blender 的风雪短片观看入口">
-            <a class="play primary" href="https://x.com/chetaslua/status/2127470136512954771">在 X 观看短片</a>
+            <a class="play primary" href="https://x.com/chetaslua/status/2127470136512954771">在 X 打开</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="设计与产品">
+      <article class="entry" data-category="模型评测 设计与产品" data-duration="0:15">
         <picture>
           <img src="./assets/claude-motion-reel.webp" width="1280" height="720" alt="黑色背景上，排版、节奏和动效设计等英文词汇沿弧线展开">
         </picture>
@@ -82,11 +445,11 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="Claude 的 15 秒动效作品集观看入口">
-            <a class="play primary" href="https://x.com/ajith_io/status/2103449416325890146">在 X 观看短片</a>
+            <a class="play primary" href="https://x.com/ajith_io/status/2103449416325890146">在 X 打开</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="设计与产品">
+      <article class="entry" data-category="设计与产品" data-duration="2:37">
         <picture>
           <img src="./assets/pdoom-video.webp" width="1280" height="720" alt="橙色 AGI 字样和火花叠加在代码与线稿上">
         </picture>
@@ -101,12 +464,12 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="P(doom) 观看入口">
-            <a class="play primary" href="https://x.com/threejs/status/2104029135790072196">在 X 观看短片</a>
+            <a class="play primary" href="https://x.com/threejs/status/2104029135790072196">在 X 打开</a>
             <a class="play" href="https://github.com/mexicat/pdoom-video">查看项目仓库</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="设计与产品">
+      <article class="entry" data-category="设计与产品" data-duration="0:39">
         <picture>
           <img src="./assets/applore-promo.webp" width="1280" height="720" alt="彩色应用图标背景上的 Applore 搜索界面">
         </picture>
@@ -120,12 +483,12 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="Applore 产品宣传片观看入口">
-            <a class="play primary" href="https://x.com/decohack/status/2102621064518160485">在 X 观看视频</a>
+            <a class="play primary" href="https://x.com/decohack/status/2102621064518160485">在 X 打开</a>
             <a class="play" href="https://applore.app/">访问产品网站</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="知识与技术">
+      <article class="entry" data-category="知识与技术" data-duration="3:29">
         <picture>
           <img src="./assets/chip-history.webp" width="1280" height="720" alt="画面并排展示真空管和点接触晶体管">
         </picture>
@@ -139,11 +502,11 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="芯片简史观看入口">
-            <a class="play primary" href="https://x.com/AndyL5cc/status/2104437066755125601">在 X 观看视频</a>
+            <a class="play primary" href="https://x.com/AndyL5cc/status/2104437066755125601">在 X 打开</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="动画与影视">
+      <article class="entry" data-category="动画与影视" data-duration="0:13" data-ratio="9/16">
         <picture>
           <img src="./assets/hanfu-dance.webp" width="1280" height="720" alt="身穿紫色古风服饰的角色在亭中转身">
         </picture>
@@ -157,11 +520,11 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="紫衣亭中起舞观看入口">
-            <a class="play primary" href="https://x.com/AIVideoHub_/status/2084190705006817722">在 X 观看短片</a>
+            <a class="play primary" href="https://x.com/AIVideoHub_/status/2084190705006817722">在 X 打开</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="现场与实录">
+      <article class="entry" data-category="现场与实录" data-featured="4" data-duration="0:46">
         <picture>
           <img src="./assets/tesla-night-car-stunt.webp" width="1280" height="720" alt="一辆车从烟雾中腾空，旁边是一座弧形坡道">
         </picture>
@@ -175,11 +538,11 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="Tesla 夜间飞车特技观看入口">
-            <a class="play primary" href="https://x.com/Tesla/status/2110913438293647789">在 X 观看视频</a>
+            <a class="play primary" href="https://x.com/Tesla/status/2110913438293647789">在 X 打开</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="现场与实录">
+      <article class="entry" data-category="现场与实录" data-duration="0:15">
         <picture>
           <img src="./assets/flying-cars-night-stunt.webp" width="1280" height="720" alt="一辆车在夜间腾空，下方停着几辆车">
         </picture>
@@ -193,11 +556,11 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="未来有飞行汽车？观看入口">
-            <a class="play primary" href="https://x.com/elonmusk/status/2110913107094606330">在 X 观看视频</a>
+            <a class="play primary" href="https://x.com/elonmusk/status/2110913107094606330">在 X 打开</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="设计与产品">
+      <article class="entry" data-category="设计与产品" data-duration="0:15" data-ratio="73/45">
         <picture>
           <img src="./assets/elaya-ai-landing-pages.webp" width="1280" height="720" alt="深蓝色落地页上，一只手用提线操纵橙色机器人">
         </picture>
@@ -211,12 +574,12 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="Elaya 的 AI 落地页作品集观看入口">
-            <a class="play primary" href="https://x.com/elayadesigns/status/2114049200749175174">在 X 观看视频</a>
+            <a class="play primary" href="https://x.com/elayadesigns/status/2114049200749175174">在 X 打开</a>
             <a class="play" href="https://github.com/elayadesign/ai-design-skills">查看开源设计技能</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="动画与影视">
+      <article class="entry" data-category="动画与影视" data-duration="1:23" data-ratio="27/20">
         <picture>
           <img src="./assets/ai-fashion-show.webp" width="1280" height="720" alt="身穿彩色长裙的 AI 生成角色走在时装秀舞台上">
         </picture>
@@ -231,11 +594,11 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="AI 时装秀观看入口">
-            <a class="play primary" href="https://x.com/elonmusk/status/1815187468691316946">在 X 观看短片</a>
+            <a class="play primary" href="https://x.com/elonmusk/status/1815187468691316946">在 X 打开</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="知识与技术">
+      <article class="entry" data-category="知识与技术" data-duration="33:24">
         <picture>
           <img src="./assets/claude-prompting-playbook.webp" width="1280" height="720" alt="讲者站在写有 The prompting playbook 的投影幕前">
         </picture>
@@ -249,12 +612,12 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="The Prompting Playbook 观看入口">
-            <a class="play primary" href="https://x.com/Grow_withAI/status/2119596273162703306">在 X 观看视频</a>
+            <a class="play primary" href="https://x.com/Grow_withAI/status/2119596273162703306">在 X 打开</a>
             <a class="play" href="https://claude.com/code-with-claude/session/sf-the-prompting-playbook">观看官方回放</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="设计与产品">
+      <article class="entry" data-category="设计与产品" data-duration="0:19">
         <picture>
           <img src="./assets/claude-fable-mythos-52.webp" width="1280" height="720" alt="Claude 标志出现在蓝色弧形地平线之上">
         </picture>
@@ -268,11 +631,11 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="Claude Fable 5.2 与 Mythos 5.2 观看入口">
-            <a class="play primary" href="https://x.com/claudeai/status/2119867114450268322">在 X 观看视频</a>
+            <a class="play primary" href="https://x.com/claudeai/status/2119867114450268322">在 X 打开</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="娱乐与文化">
+      <article class="entry" data-category="娱乐与文化" data-duration="2:11" data-ratio="1280/719">
         <picture>
           <img src="./assets/jensen-huang-trouble-maker.webp" width="1280" height="720" alt="黄仁勋的形象与一位身穿粉色裙子的舞者同台">
         </picture>
@@ -286,11 +649,11 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="黄仁勋跳《Trouble Maker》观看入口">
-            <a class="play primary" href="https://x.com/zhousheng6688/status/2119826396822597656">在 X 观看短片</a>
+            <a class="play primary" href="https://x.com/zhousheng6688/status/2119826396822597656">在 X 打开</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="现场与实录">
+      <article class="entry" data-category="现场与实录" data-duration="1:33">
         <picture>
           <img src="./assets/mechazilla-catches-starship.webp" width="1280" height="720" alt="星舰悬在发射塔的机械臂之间，远处是海岸">
         </picture>
@@ -304,11 +667,11 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="Mechazilla 接住星舰观看入口">
-            <a class="play primary" href="https://x.com/SpaceX/status/2121715216597827756">在 X 观看视频</a>
+            <a class="play primary" href="https://x.com/SpaceX/status/2121715216597827756">在 X 打开</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="动画与影视">
+      <article class="entry" data-category="动画与影视" data-duration="0:41" data-ratio="9/16">
         <picture>
           <img src="./assets/animated-character-clips.webp" width="1280" height="720" alt="动画角色用粉色化妆镜遮住半张脸">
         </picture>
@@ -322,11 +685,11 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="动画角色趣味片段观看入口">
-            <a class="play primary" href="https://x.com/JZhen72937/status/2121472631790502006">在 X 观看视频</a>
+            <a class="play primary" href="https://x.com/JZhen72937/status/2121472631790502006">在 X 打开</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="娱乐与文化">
+      <article class="entry" data-category="娱乐与文化" data-duration="2:23">
         <picture>
           <img src="./assets/tech-leaders-music-parody.webp" width="1280" height="720" alt="几位科技界知名人物的形象并排出现在街头">
         </picture>
@@ -342,18 +705,18 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="科技界名人音乐戏仿观看入口">
-            <a class="play primary" href="https://x.com/TheSilkEdit/status/2121679415646253254">在 X 观看视频</a>
+            <a class="play primary" href="https://x.com/TheSilkEdit/status/2121679415646253254">在 X 打开</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-featured data-category="动画与影视">
+      <article class="entry" data-category="动画与影视" data-featured="1" data-duration="2:36">
         <picture>
           <img src="./assets/ship-42.webp" width="1280" height="720" alt="一名银发角色漂浮在飞船舷外，下方是地球">
         </picture>
         <div class="details">
           <p class="kind">科幻短片</p>
           <h2 lang="en">Ship 42</h2>
-          <p class="summary">短片通过一位银发角色的视角，想象宇宙如何看待迈入太空时代的人类。画面从地球轨道切回博卡奇卡。</p>
+          <p class="summary">从地球轨道到博卡奇卡，跟随银发旅人的目光，想象宇宙如何看待刚刚迈入太空时代的人类。</p>
           <details><summary>出处与收录信息</summary>
           <dl>
             <div><dt>视频来源</dt><dd><a href="https://x.com/KatiaEarth/status/2121914568624820663">Katia Karpenko · @KatiaEarth</a></dd></div>
@@ -361,11 +724,11 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="Ship 42 观看入口">
-            <a class="play primary" href="https://x.com/elonmusk/status/2122576221846253837">在 X 观看短片</a>
+            <a class="play primary" href="https://x.com/elonmusk/status/2122576221846253837">在 X 打开</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="娱乐与文化">
+      <article class="entry" data-category="娱乐与文化" data-unavailable="分享帖已删除，暂时无法在站内播放。">
         <picture>
           <img src="./assets/gta-stream-clip.webp" width="1280" height="720" alt="直播镜头中坐在屏幕前的主播 Adin Ross">
         </picture>
@@ -380,11 +743,11 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="Adin Ross 游戏直播片段观看入口">
-            <a class="play primary" href="https://x.com/yuk51440527926/status/2123407192237937094">在 X 观看视频</a>
+            <a class="play primary" href="https://x.com/yuk51440527926/status/2123407192237937094">在 X 打开</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="现场与实录">
+      <article class="entry" data-category="现场与实录" data-duration="1:23">
         <picture>
           <img src="./assets/night-driving-obstacle.webp" width="1280" height="720" alt="夜间驾驶界面显示车辆与道路上的蓝色行驶轨迹">
         </picture>
@@ -398,11 +761,11 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="夜间驾驶绕过倒树枝观看入口">
-            <a class="play primary" href="https://x.com/TruthTom/status/2124320271712624845">在 X 观看视频</a>
+            <a class="play primary" href="https://x.com/TruthTom/status/2124320271712624845">在 X 打开</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="知识与技术">
+      <article class="entry" data-category="知识与技术" data-duration="1:42" data-ratio="1728/995">
         <picture>
           <img src="./assets/designed-to-scale.webp" width="1280" height="720" alt="交互课程中展示多台服务器的负载均衡示意图">
         </picture>
@@ -416,12 +779,12 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="Designed to Scale观看入口">
-            <a class="play primary" href="https://x.com/DilumSanjaya/status/2122373063560110320">在 X 观看视频</a>
+            <a class="play primary" href="https://x.com/DilumSanjaya/status/2122373063560110320">在 X 打开</a>
             <a class="play" href="https://designed-to-scale.vercel.app/">在线体验</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="知识与技术">
+      <article class="entry" data-category="知识与技术" data-duration="2:03" data-ratio="1728/995">
         <picture>
           <img src="./assets/byte-sized-algorithms.webp" width="1280" height="720" alt="交互课程中用立体方块演示栈的操作">
         </picture>
@@ -435,12 +798,12 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="Byte-Sized Algorithms观看入口">
-            <a class="play primary" href="https://x.com/DilumSanjaya/status/2124547118220316851">在 X 观看视频</a>
+            <a class="play primary" href="https://x.com/DilumSanjaya/status/2124547118220316851">在 X 打开</a>
             <a class="play" href="https://byte-sized-algorithms.vercel.app/">在线体验</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="知识与技术">
+      <article class="entry" data-category="知识与技术" data-duration="9:06">
         <picture>
           <img src="./assets/riemann-hypothesis.webp" width="1280" height="720" alt="以阶梯图呈现随数字增大而累积的质数数量">
         </picture>
@@ -454,11 +817,11 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="十分钟看懂黎曼猜想观看入口">
-            <a class="play primary" href="https://x.com/holdonyourrope/status/2124452922197225565">在 X 观看视频</a>
+            <a class="play primary" href="https://x.com/holdonyourrope/status/2124452922197225565">在 X 打开</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="动画与影视">
+      <article class="entry" data-category="动画与影视" data-duration="1:22" data-ratio="640/359">
         <picture>
           <img src="./assets/desert-tunnel-animation.webp" width="1280" height="720" alt="郊狼举着长柄滚筒，站在红岩峭壁上画出的隧道旁">
         </picture>
@@ -472,11 +835,11 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="郊狼的沙漠隧道观看入口">
-            <a class="play primary" href="https://x.com/itsshara_ai/status/2124695716396507469">在 X 观看短片</a>
+            <a class="play primary" href="https://x.com/itsshara_ai/status/2124695716396507469">在 X 打开</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="娱乐与文化">
+      <article class="entry" data-category="娱乐与文化" data-duration="1:14">
         <picture>
           <img src="./assets/claude-pelican-1.webp" width="1280" height="720" alt="岩壁画风格的鹈鹕正在骑自行车">
         </picture>
@@ -490,11 +853,11 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="Claude Pelican 1观看入口">
-            <a class="play primary" href="https://x.com/shneural/status/2125658847323017291">在 X 观看视频</a>
+            <a class="play primary" href="https://x.com/shneural/status/2125658847323017291">在 X 打开</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="娱乐与文化">
+      <article class="entry" data-category="娱乐与文化" data-duration="3:01">
         <picture>
           <img src="./assets/jensen-huang-meme-song.webp" width="1280" height="720" alt="黄仁勋坐在一排服务器之间">
         </picture>
@@ -508,11 +871,11 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="黄仁勋迷因歌曲观看入口">
-            <a class="play primary" href="https://x.com/sithdaddyx/status/2125976563418280426">在 X 观看视频</a>
+            <a class="play primary" href="https://x.com/sithdaddyx/status/2125976563418280426">在 X 打开</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="动画与影视">
+      <article class="entry" data-category="动画与影视" data-unavailable="视频来源限制了观看权限，暂时无法在站内播放。">
         <picture>
           <img src="./assets/death-chess-short.webp" width="1280" height="720" alt="披着斗篷的死神端着棋盘，站在一名办公室职员身旁">
         </picture>
@@ -523,15 +886,15 @@
           <details><summary>出处与收录信息</summary>
           <dl>
             <div><dt>分享</dt><dd><a href="https://x.com/Domingortiz">Domingo Ortiz</a></dd></div>
-            <div><dt>视频来源</dt><dd><a href="https://x.com/Raclure03">@Raclure03</a></dd></div>
+            <div><dt>视频来源</dt><dd><a href="https://x.com/Raclure03/status/2125572768489980394">@Raclure03</a></dd></div>
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="死神的棋局观看入口">
-            <a class="play primary" href="https://x.com/Domingortiz/status/2125714600394109412">在 X 观看短片</a>
+            <a class="play primary" href="https://x.com/Domingortiz/status/2125714600394109412">在 X 打开</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="设计与产品">
+      <article class="entry" data-category="设计与产品" data-featured="2" data-duration="1:03">
         <picture>
           <img src="./assets/the-little-prince.webp?v=2" width="1280" height="720" alt="小王子站在草地上的木桥上，望向远方的云海">
         </picture>
@@ -546,12 +909,12 @@
             <div><dt>收录时间</dt><dd><time datetime="2026-11-30">2026-11-30</time></dd></div>
           </dl></details>
           <nav aria-label="小王子：星辰之旅观看与体验">
-            <a class="play primary" href="https://x.com/Saccc_c/status/2109962425512734739">在 X 观看演示</a>
+            <a class="play primary" href="https://x.com/Saccc_c/status/2109962425512734739">在 X 打开</a>
             <a class="play" href="https://littleprince.dev/">在线体验游戏</a>
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="知识与技术">
+      <article class="entry" data-category="模型评测 知识与技术">
         <picture>
           <img src="./assets/the-last-boring-slide.webp" width="1280" height="720" alt="一艘被锚链拴住的纸船，身后一道海浪沿着指数曲线陡然升起。">
         </picture>
@@ -559,7 +922,7 @@
           <p class="kind">互动演示</p>
           <h2>最后一张无聊的幻灯片</h2>
           <p class="original" lang="en">The Last Boring Slide</p>
-          <p class="summary">当 AI 开始研发下一代 AI，变化会有多快？这场视觉演讲用纸船、多米诺骨牌和一束偏离目标的激光，讨论技术加速与 AI 对齐。</p>
+          <p class="summary">Nikita 用 Opus 5.6 做了一场视觉演讲，探讨 AI 研发下一代 AI 时会发生什么。纸船、多米诺骨牌和一束偏离目标的激光，串起了技术加速与 AI 对齐的故事。</p>
           <details><summary>出处与收录信息</summary>
           <dl>
             <div><dt>原作</dt><dd><a href="https://x.com/fluxxrider">Nikita · @fluxxrider</a></dd></div>
@@ -574,6 +937,18 @@
         </div>
       </article>
     </div>
+      <footer><span>Videos &nbsp; / &nbsp; 若风的影像收藏</span><a href="#top">返回顶部 ↑</a></footer>
+    </div>
   </main>
+  <dialog aria-labelledby="detail-title">
+    <div class="dialog-bar">
+      <button aria-label="上一部"><svg aria-hidden="true"><use href="#i-prev"/></svg></button>
+      <button aria-label="下一部"><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+      <div class="player-actions"></div>
+      <button aria-label="关闭详情" autofocus><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="detail-body"></div>
+  </dialog>
+  <div class="notice" role="status"></div>
 </body>
 </html>

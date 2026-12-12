@@ -1,6 +1,6 @@
 (() => {
   const key = 'videos-theme';
-  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  // 首次访问使用影院深色，后续沿用手动选择。
   let preference;
   let button;
   try {
@@ -9,13 +9,12 @@
     // 存储不可用时，手动选择仍在当前页面生效。
   }
   function render() {
-    const dark = preference === 'dark' || (preference !== 'light' && system.matches);
+    const dark = preference !== 'light';
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    document.querySelector('meta[name="theme-color"]').content = dark ? '#211e1c' : '#faf7f2';
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#0c0d0f' : '#f7f7f5';
     if (button) button.setAttribute('aria-label', dark ? '切换到浅色' : '切换到深色');
   }
   render();
-  system.addEventListener('change', render);
   document.addEventListener('DOMContentLoaded', () => {
     button = document.getElementById('theme-toggle');
     render();
