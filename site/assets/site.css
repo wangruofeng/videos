@@ -333,7 +333,7 @@ dialog.portrait { width: min(520px, 94vw) }
 .external svg { width: 16px; height: 16px }
 .reload svg { width: 18px; height: 18px }
 .player { position: relative; background: #000; display: grid; justify-items: center }
-.player :is(iframe, .player-cover) { position: relative; width: min(100%, 64dvh * var(--ratio)); height: auto; aspect-ratio: var(--ratio); border: 0 }
+.player :is(iframe, video, .player-cover) { position: relative; width: min(100%, 64dvh * var(--ratio)); height: auto; aspect-ratio: var(--ratio); border: 0 }
 .player-cover { display: grid; place-items: center }
 .player-cover img { position: absolute; inset: 0; height: 100%; opacity: .9 }
 .player-cover:is(:hover,:focus-visible) .play-mark { background: var(--play-hover); transform: scale(1.06) }
@@ -508,4 +508,80 @@ dl a:hover { text-decoration: underline; text-underline-offset: 3px }
 }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { transition: none !important; animation: none !important }
+}
+
+.player:fullscreen video { width: 100%; height: 100%; object-fit: contain }
+.player { container-type: inline-size }
+.video-controls {
+  position: absolute;
+  inset: auto 0 0;
+  --panel-height: min(260px, 64dvh - 58px, 100cqw / var(--ratio) - 58px);
+  display: flex;
+  align-items: center;
+  padding: 32px 8px 6px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 68%));
+  color: white;
+  transition: opacity .2s;
+}
+.video-controls.idle:not(:hover, :has(:focus-visible, details[open])) { opacity: 0; pointer-events: none }
+.video-controls :is(button, summary) {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  list-style: none;
+}
+.video-controls summary::-webkit-details-marker { display: none }
+.video-controls :is(button, summary):hover, .video-settings[open] summary,
+.video-sound:hover button { background: #ffffff26 }
+.video-controls svg { width: 22px; height: 22px; filter: drop-shadow(0 1px 2px #0006) }
+.video-time { margin-left: auto; font: 500 16px/1 system-ui; font-variant-numeric: tabular-nums; white-space: nowrap; text-shadow: 0 1px 3px #0008 }
+.video-controls input { margin: 0; accent-color: white; cursor: pointer }
+.video-controls .seek {
+  position: absolute;
+  inset: auto 14px 0;
+  width: calc(100% - 28px);
+  height: 10px;
+  appearance: none;
+  background: linear-gradient(to right, white var(--played), #ffffff50 var(--played)) center / 100% 3px no-repeat;
+}
+.seek::-webkit-slider-thumb { appearance: none; width: 10px; height: 10px; background: white; border-radius: 50% }
+.video-settings, .video-sound { position: relative }
+.video-options, .volume-panel {
+  position: absolute;
+  bottom: 100%;
+  background: #101418bf;
+  backdrop-filter: blur(14px);
+  padding: 6px;
+  border-radius: 14px;
+}
+.volume-panel {
+  display: none;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 24px;
+  padding: 14px 8px;
+}
+.video-sound:is(:hover, :focus-within) .volume-panel { display: flex }
+.volume-panel input { writing-mode: vertical-lr; direction: rtl; width: 18px; height: min(132px, var(--panel-height) - 28px) }
+.video-options { right: 0; width: 156px; max-height: var(--panel-height); overflow: auto; font-size: 14px }
+.video-options strong { display: block; padding: 6px 10px; color: #fffc; font-size: 12px }
+.video-options button { display: flex; justify-content: space-between; width: 100%; height: 34px; border-radius: 8px; padding: 0 10px }
+.video-options button[aria-pressed=true]::after { content: '✓' }
+@container (max-width: 480px) {
+  .video-controls { padding-inline: 3px }
+  .video-controls :is(button, summary):not(.video-options button) { width: 36px; height: 36px }
+  .video-time { font-size: 13px }
+  .video-controls svg { width: 19px; height: 19px }
+}
+
+.player:fullscreen .video-controls { --panel-height: min(260px, 100dvh - 58px) }
+@container (min-width: 720px) {
+  .video-controls { padding-inline: 6px }
+  .video-controls > button, .video-sound button, .video-settings summary { width: 56px; height: 56px }
+  .video-controls svg { width: 28px; height: 28px }
+  .video-time { font-size: 22px }
+  .volume-panel { padding: 20px 12px }
+  .volume-panel input { width: 22px; height: min(162px, var(--panel-height) - 52px) }
 }

@@ -160,22 +160,301 @@ let detailIndex;
 const [previous, next, closeDetail] = dialog.querySelectorAll('.dialog-bar button');
 const playerActions = dialog.querySelector('.player-actions');
 
-// 仅在弹窗中创建官方播放器。切换或关闭时销毁 iframe，停止音频和后续媒体请求。
+let disposePlayer;
+
+function setupQuality(bar, hls, video, mp4) {
+  const sizes = hls.levels.map(level => Math.min(level.width, level.height));
+  const levels = new Map();
+  sizes.forEach((size, index) => { if (size) levels.set(size, index); });
+  const files = new Map();
+  for (const url of mp4.split(' ')) {
+    const dimensions = url.match(/\/(\d+)x(\d+)\//);
+    if (!dimensions) continue;
+    const size = Math.min(dimensions[1], dimensions[2]);
+    if (!levels.has(size)) files.set(size, url);
+  }
+  const settings = element('details', 'video-settings');
+  const trigger = element('summary', '');
+  trigger.title = '播放设置';
+  trigger.setAttribute('aria-label', trigger.title);
+  trigger.append(icon('settings'));
+  const panel = element('div', 'video-options');
+  panel.append(element('strong', '', '清晰度'));
+  settings.append(trigger, panel);
+  bar.append(settings);
+  const choices = new Map();
+  let selected = -1;
+  let resumeAt = 0;
+  let timeout;
+  const fallback = video.onerror;
+  function update(current) {
+    for (const [size, choice] of choices) {
+      choice.setAttribute('aria-pressed', String(size === selected));
+    }
+    choices.get(-1).textContent = selected === -1 && sizes[current] ? '自动 (' + sizes[current] + 'p)' : '自动';
+  }
+
+  // 同一个 video 保留音量、静音和全屏状态，跨源时单独恢复播放位置。
+  function select(size, initial = false, shouldPlay = !video.paused) {
+    const wasFile = files.has(selected);
+    const index = levels.get(size) ?? -1;
+    selected = size;
+    clearTimeout(timeout);
+    if (files.has(size) || wasFile) {
+      if (video.readyState || video.currentTime) resumeAt = video.currentTime;
+      video.onerror = fallback;
+      if (files.has(size)) {
+        if (!wasFile) {
+          hls.stopLoad();
+          hls.detachMedia();
+        }
+        const recover = () => {
+          if (selected !== size) return;
+          choices.get(size).disabled = true;
+          // 加载失败时浏览器可能已自动暂停，首帧前按切换时的播放意图恢复。
+          select(-1, false, video.readyState < 2 ? initial || shouldPlay : !video.paused);
+        };
+        video.onerror = recover;
+        timeout = setTimeout(recover, 18000);
+        video.src = files.get(size);
+      } else {
+        video.removeAttribute('src');
+        video.load();
+        hls.attachMedia(video);
+        hls.loadLevel = hls.startLevel = index;
+        hls.startLoad(resumeAt);
+      }
+      video.currentTime = resumeAt;
+      if (shouldPlay) video.play().catch(() => {});
+    } else if (initial) {
+      hls.loadLevel = hls.startLevel = index;
+      hls.startLoad();
+    } else if (index === -1) hls.loadLevel = -1;
+    else hls.currentLevel = index;
+    update(hls.currentLevel);
+  }
+  video.onloadeddata = () => clearTimeout(timeout);
+  const all = [...levels.keys(), ...files.keys()].sort((a, b) => b - a);
+  for (const size of [-1, ...all]) {
+    const choice = element('button', '', size === -1 ? '自动' : size + 'p' + (size === 2160 ? ' · 4K' : ''));
+    if (files.has(size)) choice.title = files.get(size).match(/\/(\d+x\d+)\//)[1].replace('x', ' × ');
+    choices.set(size, choice);
+    panel.append(choice);
+    choice.onclick = () => {
+      store('videos-quality', size === -1 ? null : size);
+      select(size);
+      settings.open = false;
+      trigger.focus({ preventScroll: true });
+    };
+  }
+  const saved = read('videos-quality', null);
+  select(choices.has(saved) ? saved : -1, true);
+  hls.on(Hls.Events.LEVEL_SWITCHED, (_, data) => update(data.level));
+  settings.onfocusout = event => {
+    if (event.relatedTarget && !settings.contains(event.relatedTarget)) settings.open = false;
+  };
+  settings.onkeydown = event => {
+    if (event.key === 'Escape' && settings.open) {
+      event.preventDefault();
+      settings.open = false;
+      trigger.focus();
+    }
+  };
+  return { settings, cleanup: () => clearTimeout(timeout) };
+}
+
+function setupControls(stage, video, hls, mp4) {
+  const bar = element('div', 'video-controls');
+  function label(button, name, title) {
+    button.title = title;
+    button.setAttribute('aria-label', title);
+    button.replaceChildren(icon(name));
+  }
+  function button(action) {
+    const control = element('button', '');
+    control.onclick = action;
+    bar.append(control);
+    return control;
+  }
+  function slider(title, max, step) {
+    const input = element('input', '');
+    input.type = 'range';
+    input.setAttribute('aria-label', title);
+    input.max = max;
+    input.step = step;
+    bar.append(input);
+    return input;
+  }
+  function clock(seconds) {
+    return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
+  }
+  const seek = slider('播放进度', 0, 0.1);
+  seek.className = 'seek';
+  seek.oninput = () => { video.currentTime = seek.valueAsNumber; };
+  const toggle = () => video.paused ? video.play().catch(() => {}) : video.pause();
+  const play = button(toggle);
+  const time = element('span', 'video-time');
+  bar.append(time);
+  function progress() {
+    const duration = Number.isFinite(video.duration) ? video.duration : 0;
+    seek.max = duration;
+    seek.value = video.currentTime;
+    seek.style.setProperty('--played', (duration ? video.currentTime / duration * 100 : 0) + '%');
+    time.textContent = clock(video.currentTime) + ' / ' + clock(duration);
+    seek.setAttribute('aria-valuetext', time.textContent);
+  }
+  video.ontimeupdate = video.ondurationchange = progress;
+  progress();
+
+  const mute = button(() => { video.muted = !video.muted; });
+  const volume = slider('音量', 1, 0.05);
+  const sound = element('div', 'video-sound');
+  const popover = element('div', 'volume-panel');
+  popover.append(volume);
+  sound.append(mute, popover);
+  bar.append(sound);
+  volume.oninput = () => {
+    video.muted = false;
+    video.volume = volume.valueAsNumber;
+  };
+  video.onvolumechange = () => {
+    volume.value = video.muted ? 0 : video.volume;
+    if (video.muted || !video.volume) label(mute, 'muted', '取消静音');
+    else label(mute, 'volume', '静音');
+  };
+  video.onvolumechange();
+  const { settings, cleanup } = setupQuality(bar, hls, video, mp4);
+  function dismiss(event) {
+    if (!settings.contains(event.target)) settings.open = false;
+  }
+  document.addEventListener('pointerdown', dismiss);
+  if (document.pictureInPictureEnabled && video.requestPictureInPicture) {
+    const pip = button(async () => {
+      try {
+        if (document.pictureInPictureElement === video) await document.exitPictureInPicture();
+        else await video.requestPictureInPicture();
+      } catch { pip.title = '当前无法开启画中画'; }
+    });
+    video.onenterpictureinpicture = () => label(pip, 'pip', '退出画中画');
+    video.onleavepictureinpicture = () => label(pip, 'pip', '画中画');
+    video.onleavepictureinpicture();
+  }
+  if (document.fullscreenEnabled || video.webkitEnterFullscreen) {
+    const full = button(() => {
+      if (document.fullscreenElement === stage) document.exitFullscreen();
+      else if (document.fullscreenEnabled) stage.requestFullscreen();
+      else video.webkitEnterFullscreen();
+    });
+    stage.onfullscreenchange = () => {
+      if (document.fullscreenElement === stage) label(full, 'shrink', '退出全屏');
+      else label(full, 'expand', '全屏');
+    };
+    stage.onfullscreenchange();
+  }
+  let timer;
+  function reveal() {
+    clearTimeout(timer);
+    bar.classList.remove('idle');
+    if (!video.paused) timer = setTimeout(() => bar.classList.add('idle'), 2800);
+  }
+  video.onplay = video.onpause = () => {
+    if (video.paused) label(play, 'play', '播放');
+    else label(play, 'pause', '暂停');
+    reveal();
+  };
+  video.onpause();
+  video.onplaying = reveal;
+  video.onclick = toggle;
+  stage.onpointermove = stage.onpointerdown = reveal;
+  video.controls = false;
+  stage.append(bar);
+  return () => {
+    clearTimeout(timer);
+    cleanup();
+    document.removeEventListener('pointerdown', dismiss);
+    video.onplaying = video.onplay = video.onpause = null;
+    stage.onpointermove = stage.onpointerdown = stage.onfullscreenchange = null;
+  };
+}
+
 function createPlayer(entry, autoplay) {
   const stage = element('div', 'player');
   const [width, height] = (entry.card.dataset.ratio || '16/9').split('/').map(Number);
   stage.style.setProperty('--ratio', width / height);
   dialog.classList.toggle('portrait', width < height);
-  function load() {
+  async function load() {
+    disposePlayer?.();
     retry.hidden = false;
-    const frame = element('iframe', '');
-    frame.title = entry.title + ' · X 视频播放器';
-    frame.allow = 'fullscreen; picture-in-picture; autoplay';
-    frame.allowFullscreen = true;
-    frame.src = 'https://twitter.com/i/videos/tweet/' + entry.postId + '?autoplay=1';
     const loading = element('p', 'loading', '正在加载视频…');
-    frame.onload = () => loading.remove();
-    stage.replaceChildren(loading, frame);
+    const video = element('video', '');
+    video.controls = true;
+    video.playsInline = true;
+    video.setAttribute('aria-label', entry.title);
+    stage.replaceChildren(video, loading);
+    let hls;
+    let removeControls;
+    let active = true;
+    let timeout = setTimeout(fallback, 20000);
+    disposePlayer = () => {
+      active = false;
+      clearTimeout(timeout);
+      video.onloadstart = video.onerror = null;
+      removeControls?.();
+      hls?.destroy();
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      disposePlayer = null;
+    };
+    function fallback() {
+      if (!active) return;
+      disposePlayer();
+      const frame = element('iframe', '');
+      frame.title = entry.title + ' · X 视频播放器';
+      frame.allow = 'fullscreen; picture-in-picture; autoplay';
+      frame.allowFullscreen = true;
+      frame.src = 'https://twitter.com/i/videos/tweet/' + entry.postId + '?autoplay=1';
+      frame.onload = () => loading.remove();
+      stage.replaceChildren(loading, frame);
+    }
+    const source = entry.card.dataset.hls;
+    if (!source) return fallback();
+    try {
+      await import('./hls.min.js');
+      if (!active) return;
+      if (!Hls.isSupported()) return fallback();
+      // X CDN 对带外站 Referer 的视频请求会返回 403。
+      hls = new Hls({
+        autoStartLoad: false,
+        progressive: true,
+        fetchSetup: (context, init) => new Request(context.url, { ...init, referrerPolicy: 'no-referrer' })
+      });
+      video.onerror = fallback;
+      video.onloadstart = () => {
+        clearTimeout(timeout);
+        timeout = setTimeout(fallback, 20000);
+      };
+      video.onloadedmetadata = () => {
+        clearTimeout(timeout);
+        loading.remove();
+      };
+      hls.on(Hls.Events.ERROR, (_, data) => {
+        if (data.fatal) fallback();
+      });
+      hls.on(Hls.Events.MANIFEST_PARSED, () => {
+        removeControls = setupControls(stage, video, hls, entry.card.dataset.mp4 || '');
+        video.play().catch(error => {
+          if (error.name === 'NotAllowedError') {
+            clearTimeout(timeout);
+            loading.remove();
+          }
+        });
+      });
+      hls.loadSource(source);
+      hls.attachMedia(video);
+    } catch {
+      fallback();
+    }
   }
   const retry = element('button', 'reload');
   retry.title = '重新加载播放器';
@@ -209,6 +488,7 @@ function showDetails(entry, items, autoplay = false) {
   info.querySelector('.byline').remove();
   info.querySelector('.save').remove();
   info.querySelector('details').replaceWith(info.querySelector('dl'));
+  disposePlayer?.();
   playerActions.replaceChildren();
   dialog.classList.remove('portrait');
   const playable = Boolean(entry.postId && !entry.unavailable);
@@ -240,12 +520,14 @@ closeDetail.onclick = () => dialog.close();
 dialog.addEventListener('close', () => {
   if (dialog.open) return;
   detailBody.replaceChildren();
+  disposePlayer?.();
   playerActions.replaceChildren();
 });
 dialog.addEventListener('click', event => {
   if (event.target === dialog) dialog.close();
 });
 dialog.addEventListener('keydown', event => {
+  if (event.target.closest('video, .video-controls')) return;
   if (event.key === 'ArrowLeft') stepDetail(-1);
   if (event.key === 'ArrowRight') stepDetail(1);
 });

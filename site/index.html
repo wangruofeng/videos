@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="若风的视频收藏。主要收藏 AI 视频，也精选 X 上的爆款视频。">
   <meta name="theme-color" content="#0c0d0f">
@@ -14,8 +15,8 @@
   <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=96fe873f" sizes="180x180">
   <link rel="preload" href="./assets/geist.woff2" as="font" type="font/woff2" crossorigin>
   <script src="./assets/theme.js?v=3"></script>
-  <link rel="stylesheet" href="./assets/site.css?v=8">
-  <script defer src="./assets/catalog.js?v=6"></script>
+  <link rel="stylesheet" href="./assets/site.css?v=12">
+  <script defer src="./assets/catalog.js?v=10"></script>
 </head>
 <body id="top">
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -23,6 +24,13 @@
     <symbol id="i-reload" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6.3M20 4v7h-7"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M10 2h4l.7 2.2 2 .9 2.1-1 2 2.1-.9 2.2.9 2 2.2.7v2.8l-2.2.7-.9 2 .9 2.2-2 2.1-2.1-1-2 .9L14 23h-4l-.7-2.2-2-.9-2.1 1-2-2.1.9-2.2-.9-2-2.2-.7v-2.8l2.2-.7.9-2-.9-2.2 2-2.1 2.1 1 2-.9Z"/><circle cx="12" cy="12.5" r="3.5"/></symbol>
+    <symbol id="i-pip" viewBox="0 0 24 24"><path d="M3 3l8 8m0-7v7H4m11-5h6v15H6v-6"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 10l7-7m-6 0h6v6M10 14l-7 7m6 0H3v-6"/></symbol>
+    <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4.6A2 2 0 0 1 8 2.9l12.2 7.4a2 2 0 0 1 0 3.4L8 21.1A2 2 0 0 1 5 19.4z"/></symbol>
     <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.6L5 21Z"/></symbol>
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M12 11v5m0-9v.5"/></symbol>
@@ -106,7 +114,7 @@
       </div>
       <div class="empty" hidden><p></p><button>查看全部作品</button></div>
     <div class="video-grid">
-      <article class="entry" data-category="模型评测 动画与影视" data-featured="3" data-subtitled data-duration="0:58" data-ratio="12/5">
+      <article class="entry" data-category="模型评测 动画与影视" data-featured="3" data-subtitled data-duration="0:58" data-ratio="12/5" data-hls="https://video.twimg.com/amplify_video/2131497478210084864/pl/PJdWfkLs8A76jRS4.m3u8?v=cfc" data-mp4="https://video.twimg.com/amplify_video/2131497478210084864/vid/avc1/3840x1600/WLSEJyJu8temt3vG.mp4">
         <picture>
           <img src="./assets/astra-lanshu-5869.webp" width="1280" height="720" alt="水下的鲲睁着金色眼睛">
         </picture>
@@ -124,7 +132,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="模型评测 动画与影视" data-duration="3:58">
+      <article class="entry" data-category="模型评测 动画与影视" data-duration="3:58" data-hls="https://video.twimg.com/amplify_video/2131554409989767168/pl/yKUgcaTq4ifvuUjO.m3u8?tag=14&amp;v=cfc">
         <picture>
           <img src="./assets/astra-bravebass-6142.webp" width="1280" height="720" alt="雨窗上的日文歌名与城市灯火">
         </picture>
@@ -142,7 +150,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="模型评测 知识与技术" data-duration="0:38">
+      <article class="entry" data-category="模型评测 知识与技术" data-duration="0:38" data-hls="https://video.twimg.com/amplify_video/2131492364266934272/pl/5-C8WBEejSQVa17z.m3u8?v=cfc">
         <picture>
           <img src="./assets/astra-0x00b1-9600.webp" width="1280" height="720" alt="黑白波形中穿过一道红线">
         </picture>
@@ -160,7 +168,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="模型评测 游戏与模拟" data-duration="0:30">
+      <article class="entry" data-category="模型评测 游戏与模拟" data-duration="0:30" data-hls="https://video.twimg.com/amplify_video/2131472570616872960/pl/HIuBnm4AkiYnKDmh.m3u8?v=cfc">
         <picture>
           <img src="./assets/astra-theo-7127.webp" width="1280" height="720" alt="深海中的蓝色发光海兽">
         </picture>
@@ -178,7 +186,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="模型评测 动画与影视" data-duration="0:24">
+      <article class="entry" data-category="模型评测 动画与影视" data-duration="0:24" data-hls="https://video.twimg.com/amplify_video/2131577026293415936/pl/yteC8zjttpAFUqAd.m3u8?v=cfc">
         <picture>
           <img src="./assets/astra-miramusic_ai-2152.webp" width="1280" height="720" alt="蓝色舞者剪影与错位的彩条">
         </picture>
@@ -196,7 +204,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="模型评测 动画与影视" data-duration="1:00" data-ratio="160/67">
+      <article class="entry" data-category="模型评测 动画与影视" data-duration="1:00" data-ratio="160/67" data-hls="https://video.twimg.com/amplify_video/2131286426536792064/pl/kXXLZ-mgwYLAE-er.m3u8?v=cfc" data-mp4="https://video.twimg.com/amplify_video/2131286426536792064/vid/avc1/3840x1608/dYgVMHcPYODKeDGC.mp4">
         <picture>
           <img src="./assets/astra-dimillian-1921.webp" width="1280" height="720" alt="从地面望向阳光下的建筑">
         </picture>
@@ -214,7 +222,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="模型评测 游戏与模拟" data-duration="0:50">
+      <article class="entry" data-category="模型评测 游戏与模拟" data-duration="0:50" data-hls="https://video.twimg.com/amplify_video/2131508721465663488/pl/WTSsLU8iYhuIRlRq.m3u8">
         <picture>
           <img src="./assets/astra-pter-9562.webp" width="1280" height="720" alt="鱼群与水母游过珊瑚礁">
         </picture>
@@ -232,7 +240,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="模型评测 知识与技术" data-duration="1:30" data-ratio="2/1">
+      <article class="entry" data-category="模型评测 知识与技术" data-duration="1:30" data-ratio="2/1" data-hls="https://video.twimg.com/amplify_video/2131468514510901248/pl/dnER3CsSG5EBqapV.m3u8?v=9e1">
         <picture>
           <img src="./assets/astra-themoustafa_-2370.webp" width="1280" height="720" alt="梅西带球面对多名埃及队球员">
         </picture>
@@ -250,7 +258,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="模型评测 动画与影视" data-featured="5" data-duration="2:03" data-ratio="2/1">
+      <article class="entry" data-category="模型评测 动画与影视" data-featured="5" data-duration="2:03" data-ratio="2/1" data-hls="https://video.twimg.com/amplify_video/2131526095178514432/pl/iOFakgCZmjdSZJEW.m3u8?v=cfc" data-mp4="https://video.twimg.com/amplify_video/2131526095178514432/vid/avc1/3840x1920/-dpH3A3eFrPS4gTu.mp4">
         <picture>
           <img src="./assets/astra-petergostev-8660.webp" width="1280" height="720" alt="雨中的渡轮与远处的城市天际线">
         </picture>
@@ -268,7 +276,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="模型评测 游戏与模拟" data-duration="0:51">
+      <article class="entry" data-category="模型评测 游戏与模拟" data-duration="0:51" data-hls="https://video.twimg.com/amplify_video/2131553070819446785/pl/3qHCC7DBaSyf8oas.m3u8">
         <picture>
           <img src="./assets/astra-tokengremlin-6035.webp" width="1280" height="720" alt="红披风角色沿河畔小路奔向城堡">
         </picture>
@@ -286,7 +294,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="模型评测 动画与影视" data-duration="1:00" data-ratio="2/1">
+      <article class="entry" data-category="模型评测 动画与影视" data-duration="1:00" data-ratio="2/1" data-hls="https://video.twimg.com/amplify_video/2131579184141185025/pl/zdNDd_n6daspiWFu.m3u8?v=cfc">
         <picture>
           <img src="./assets/astra-studio_yebisu-7259.webp" width="1280" height="720" alt="逆光下沾满露水的草叶">
         </picture>
@@ -304,7 +312,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="模型评测 游戏与模拟" data-duration="0:57" data-ratio="1511/793">
+      <article class="entry" data-category="模型评测 游戏与模拟" data-duration="0:57" data-ratio="1511/793" data-hls="https://video.twimg.com/amplify_video/2131474037519921152/pl/uy2QtUtEJz2dPoZ2.m3u8?v=cfc" data-mp4="https://video.twimg.com/amplify_video/2131474037519921152/vid/avc1/3022x1586/ECSwMM4SeIe6iOCj.mp4">
         <picture>
           <img src="./assets/astra-mattshumer_-3013.webp" width="1280" height="720" alt="高楼之间的路口停着黄色汽车">
         </picture>
@@ -322,7 +330,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="模型评测 动画与影视" data-duration="1:00">
+      <article class="entry" data-category="模型评测 动画与影视" data-duration="1:00" data-hls="https://video.twimg.com/amplify_video/2131464699619250176/pl/l8crbpwU1Of3bePp.m3u8?v=cfc">
         <picture>
           <img src="./assets/astra-lexnlin-9407.webp" width="1280" height="720" alt="海边长廊与远处的圆顶">
         </picture>
@@ -340,7 +348,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="模型评测 设计与产品" data-duration="2:52">
+      <article class="entry" data-category="模型评测 设计与产品" data-duration="2:52" data-hls="https://video.twimg.com/amplify_video/2131474850430803968/pl/q2fYsXrOD3oYpzlX.m3u8?v=cfc" data-mp4="https://video.twimg.com/amplify_video/2131474850430803968/vid/avc1/3840x2160/L6apaRaLcaEkwkj8.mp4">
         <picture>
           <img src="./assets/astra-davis7-3628.webp" width="1280" height="720" alt="雕花金属箱的局部特写">
         </picture>
@@ -358,7 +366,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="模型评测 游戏与模拟" data-duration="0:26">
+      <article class="entry" data-category="模型评测 游戏与模拟" data-duration="0:26" data-hls="https://video.twimg.com/amplify_video/2131490352137646080/pl/i1-cvcgxpMCA4Scc.m3u8?v=cfc">
         <picture>
           <img src="./assets/astra-rezait00-3501.webp" width="1280" height="720" alt="雾中的天线与钢架平台">
         </picture>
@@ -376,7 +384,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="模型评测 游戏与模拟" data-duration="0:43">
+      <article class="entry" data-category="模型评测 游戏与模拟" data-duration="0:43" data-hls="https://video.twimg.com/amplify_video/2131546136460537856/pl/e_rJfrdz0wWnGRxc.m3u8?v=cfc">
         <picture>
           <img src="./assets/astra-tokengremlin-4256.webp" width="1280" height="720" alt="街道上的火光映在湿漉漉的路面上">
         </picture>
@@ -394,7 +402,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="知识与技术" data-duration="2:09">
+      <article class="entry" data-category="知识与技术" data-duration="2:09" data-hls="https://video.twimg.com/amplify_video/2131461993253273600/pl/Ae8fRNCd-OPMCmrn.m3u8?v=d3d">
         <picture>
           <img src="./assets/astra-openai-2389.webp" width="1280" height="720" alt="地球弧线上方的 GPT-6.3 Astra 标题">
         </picture>
@@ -413,7 +421,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="动画与影视" data-duration="0:21" data-ratio="160/67">
+      <article class="entry" data-category="动画与影视" data-duration="0:21" data-ratio="160/67" data-hls="https://video.twimg.com/amplify_video/2127469183629987841/pl/z-HWKejdFFNUfVaw.m3u8?v=cfc">
         <picture>
           <img src="./assets/opus-blender.webp" width="1280" height="720" alt="暗蓝色的雪地上，风雪掠过低矮的黑色身影">
         </picture>
@@ -431,7 +439,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="模型评测 设计与产品" data-duration="0:15">
+      <article class="entry" data-category="模型评测 设计与产品" data-duration="0:15" data-hls="https://video.twimg.com/amplify_video/2103449259869863936/pl/m7iYcbO8SPz7ICO-.m3u8?v=cfc">
         <picture>
           <img src="./assets/claude-motion-reel.webp" width="1280" height="720" alt="黑色背景上，排版、节奏和动效设计等英文词汇沿弧线展开">
         </picture>
@@ -449,7 +457,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="设计与产品" data-duration="2:37">
+      <article class="entry" data-category="设计与产品" data-duration="2:37" data-hls="https://video.twimg.com/amplify_video/2103108040064892928/pl/RxrlsXvOGY3C87CV.m3u8?v=35c">
         <picture>
           <img src="./assets/pdoom-video.webp" width="1280" height="720" alt="橙色 AGI 字样和火花叠加在代码与线稿上">
         </picture>
@@ -469,7 +477,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="设计与产品" data-duration="0:39">
+      <article class="entry" data-category="设计与产品" data-duration="0:39" data-hls="https://video.twimg.com/amplify_video/2102620135353675776/pl/BZ39JS9InFM_h3WZ.m3u8?tag=14&amp;v=cfc">
         <picture>
           <img src="./assets/applore-promo.webp" width="1280" height="720" alt="彩色应用图标背景上的 Applore 搜索界面">
         </picture>
@@ -488,7 +496,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="知识与技术" data-duration="3:29">
+      <article class="entry" data-category="知识与技术" data-duration="3:29" data-hls="https://video.twimg.com/amplify_video/2104436953773178880/pl/Guksm2mV4WVr7T9Y.m3u8?v=844">
         <picture>
           <img src="./assets/chip-history.webp" width="1280" height="720" alt="画面并排展示真空管和点接触晶体管">
         </picture>
@@ -506,7 +514,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="动画与影视" data-duration="0:13" data-ratio="9/16">
+      <article class="entry" data-category="动画与影视" data-duration="0:13" data-ratio="9/16" data-hls="https://video.twimg.com/amplify_video/2084190412009623552/pl/fHF_uG8fbOfp24x5.m3u8">
         <picture>
           <img src="./assets/hanfu-dance.webp" width="1280" height="720" alt="身穿紫色古风服饰的角色在亭中转身">
         </picture>
@@ -524,7 +532,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="现场与实录" data-featured="4" data-duration="0:46">
+      <article class="entry" data-category="现场与实录" data-featured="4" data-duration="0:46" data-hls="https://video.twimg.com/amplify_video/2110913252045545472/pl/Fzo1DAYTv1WFx5A6.m3u8?v=cfc" data-mp4="https://video.twimg.com/amplify_video/2110913252045545472/vid/avc1/3840x2160/oYMAo23puh5cosQz.mp4">
         <picture>
           <img src="./assets/tesla-night-car-stunt.webp" width="1280" height="720" alt="一辆车从烟雾中腾空，旁边是一座弧形坡道">
         </picture>
@@ -542,7 +550,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="现场与实录" data-duration="0:15">
+      <article class="entry" data-category="现场与实录" data-duration="0:15" data-hls="https://video.twimg.com/amplify_video/2110913027490934784/pl/YtvaJmqzfOdx9hZX.m3u8?v=b01">
         <picture>
           <img src="./assets/flying-cars-night-stunt.webp" width="1280" height="720" alt="一辆车在夜间腾空，下方停着几辆车">
         </picture>
@@ -560,7 +568,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="设计与产品" data-duration="0:15" data-ratio="73/45">
+      <article class="entry" data-category="设计与产品" data-duration="0:15" data-ratio="73/45" data-hls="https://video.twimg.com/amplify_video/2114048823970643968/pl/l7XSF_cHsqqAb-4W.m3u8">
         <picture>
           <img src="./assets/elaya-ai-landing-pages.webp" width="1280" height="720" alt="深蓝色落地页上，一只手用提线操纵橙色机器人">
         </picture>
@@ -579,7 +587,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="动画与影视" data-duration="1:23" data-ratio="27/20">
+      <article class="entry" data-category="动画与影视" data-duration="1:23" data-ratio="27/20" data-hls="https://video.twimg.com/amplify_video/1815187415759237120/pl/IZt6QdJNDlm02b3z.m3u8?tag=16&amp;v=256">
         <picture>
           <img src="./assets/ai-fashion-show.webp" width="1280" height="720" alt="身穿彩色长裙的 AI 生成角色走在时装秀舞台上">
         </picture>
@@ -598,7 +606,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="知识与技术" data-duration="33:24">
+      <article class="entry" data-category="知识与技术" data-duration="33:24" data-hls="https://video.twimg.com/amplify_video/2119595310406311936/pl/SAEI114WqdEIVMlW.m3u8?v=7dc">
         <picture>
           <img src="./assets/claude-prompting-playbook.webp" width="1280" height="720" alt="讲者站在写有 The prompting playbook 的投影幕前">
         </picture>
@@ -617,7 +625,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="设计与产品" data-duration="0:19">
+      <article class="entry" data-category="设计与产品" data-duration="0:19" data-hls="https://video.twimg.com/amplify_video/2119862225028452352/pl/HaJmi5jdpm9uu9F7.m3u8?v=cfc">
         <picture>
           <img src="./assets/claude-fable-mythos-52.webp" width="1280" height="720" alt="Claude 标志出现在蓝色弧形地平线之上">
         </picture>
@@ -635,7 +643,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="娱乐与文化" data-duration="2:11" data-ratio="1280/719">
+      <article class="entry" data-category="娱乐与文化" data-duration="2:11" data-ratio="1280/719" data-hls="https://video.twimg.com/amplify_video/2119826183814795264/pl/nyrzgs6LV7uJxOb_.m3u8?v=d15">
         <picture>
           <img src="./assets/jensen-huang-trouble-maker.webp" width="1280" height="720" alt="黄仁勋的形象与一位身穿粉色裙子的舞者同台">
         </picture>
@@ -653,7 +661,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="现场与实录" data-duration="1:33">
+      <article class="entry" data-category="现场与实录" data-duration="1:33" data-hls="https://video.twimg.com/amplify_video/2121715092903596032/pl/LxvDw-eAvZGPMyqM.m3u8?v=cfc" data-mp4="https://video.twimg.com/amplify_video/2121715092903596032/vid/avc1/3840x2160/epNZoVwS39gePomx.mp4">
         <picture>
           <img src="./assets/mechazilla-catches-starship.webp" width="1280" height="720" alt="星舰悬在发射塔的机械臂之间，远处是海岸">
         </picture>
@@ -671,7 +679,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="动画与影视" data-duration="0:41" data-ratio="9/16">
+      <article class="entry" data-category="动画与影视" data-duration="0:41" data-ratio="9/16" data-hls="https://video.twimg.com/amplify_video/2121472526358343680/pl/Qh9xorG3ZdGZcRI9.m3u8">
         <picture>
           <img src="./assets/animated-character-clips.webp" width="1280" height="720" alt="动画角色用粉色化妆镜遮住半张脸">
         </picture>
@@ -689,7 +697,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="娱乐与文化" data-duration="2:23">
+      <article class="entry" data-category="娱乐与文化" data-duration="2:23" data-hls="https://video.twimg.com/amplify_video/2120048964196306944/pl/RDM2kAITHNricfzi.m3u8?v=430">
         <picture>
           <img src="./assets/tech-leaders-music-parody.webp" width="1280" height="720" alt="几位科技界知名人物的形象并排出现在街头">
         </picture>
@@ -709,7 +717,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="动画与影视" data-featured="1" data-duration="2:36">
+      <article class="entry" data-category="动画与影视" data-featured="1" data-duration="2:36" data-hls="https://video.twimg.com/amplify_video/2121913754531377152/pl/qKnEDpwFi5MFzrsN.m3u8">
         <picture>
           <img src="./assets/ship-42.webp" width="1280" height="720" alt="一名银发角色漂浮在飞船舷外，下方是地球">
         </picture>
@@ -747,7 +755,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="现场与实录" data-duration="1:23">
+      <article class="entry" data-category="现场与实录" data-duration="1:23" data-hls="https://video.twimg.com/amplify_video/2124320112744284161/pl/DfZdungzjo3_pVee.m3u8?v=1c3">
         <picture>
           <img src="./assets/night-driving-obstacle.webp" width="1280" height="720" alt="夜间驾驶界面显示车辆与道路上的蓝色行驶轨迹">
         </picture>
@@ -765,7 +773,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="知识与技术" data-duration="1:42" data-ratio="1728/995">
+      <article class="entry" data-category="知识与技术" data-duration="1:42" data-ratio="1728/995" data-hls="https://video.twimg.com/amplify_video/2122370581438078977/pl/EsrRtIT6WFxmvyAP.m3u8" data-mp4="https://video.twimg.com/amplify_video/2122370581438078977/vid/avc1/3456x1990/kPunc52xXTmRCcEh.mp4">
         <picture>
           <img src="./assets/designed-to-scale.webp" width="1280" height="720" alt="交互课程中展示多台服务器的负载均衡示意图">
         </picture>
@@ -784,7 +792,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="知识与技术" data-duration="2:03" data-ratio="1728/995">
+      <article class="entry" data-category="知识与技术" data-duration="2:03" data-ratio="1728/995" data-hls="https://video.twimg.com/amplify_video/2124544957553991680/pl/w0sjJjszRUsrcNq2.m3u8" data-mp4="https://video.twimg.com/amplify_video/2124544957553991680/vid/avc1/3456x1990/FMvT66rFjiR_wVbY.mp4">
         <picture>
           <img src="./assets/byte-sized-algorithms.webp" width="1280" height="720" alt="交互课程中用立体方块演示栈的操作">
         </picture>
@@ -803,7 +811,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="知识与技术" data-duration="9:06">
+      <article class="entry" data-category="知识与技术" data-duration="9:06" data-hls="https://video.twimg.com/amplify_video/2124452398068641792/pl/s4AbC9XxNn9M2lpm.m3u8?v=15e">
         <picture>
           <img src="./assets/riemann-hypothesis.webp" width="1280" height="720" alt="以阶梯图呈现随数字增大而累积的质数数量">
         </picture>
@@ -821,7 +829,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="动画与影视" data-duration="1:22" data-ratio="640/359">
+      <article class="entry" data-category="动画与影视" data-duration="1:22" data-ratio="640/359" data-hls="https://video.twimg.com/amplify_video/2124695684855312384/pl/Uc5HZ2hQYFHB6OX3.m3u8?tag=16">
         <picture>
           <img src="./assets/desert-tunnel-animation.webp" width="1280" height="720" alt="郊狼举着长柄滚筒，站在红岩峭壁上画出的隧道旁">
         </picture>
@@ -839,7 +847,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="娱乐与文化" data-duration="1:14">
+      <article class="entry" data-category="娱乐与文化" data-duration="1:14" data-hls="https://video.twimg.com/amplify_video/2125658434422865920/pl/k2aMOjb-JtPG9Na3.m3u8?tag=14&amp;v=cfc">
         <picture>
           <img src="./assets/claude-pelican-1.webp" width="1280" height="720" alt="岩壁画风格的鹈鹕正在骑自行车">
         </picture>
@@ -857,7 +865,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="娱乐与文化" data-duration="3:01">
+      <article class="entry" data-category="娱乐与文化" data-duration="3:01" data-hls="https://video.twimg.com/amplify_video/2125976029676310528/pl/z3IbujmDihk7rBbg.m3u8">
         <picture>
           <img src="./assets/jensen-huang-meme-song.webp" width="1280" height="720" alt="黄仁勋坐在一排服务器之间">
         </picture>
@@ -894,7 +902,7 @@
           </nav>
         </div>
       </article>
-      <article class="entry" data-category="设计与产品" data-featured="2" data-duration="1:03">
+      <article class="entry" data-category="设计与产品" data-featured="2" data-duration="1:03" data-hls="https://video.twimg.com/amplify_video/2109941568253927424/pl/Hg_JV3CXFEJx6zJM.m3u8?v=cfc" data-mp4="https://video.twimg.com/amplify_video/2109941568253927424/vid/avc1/3840x2160/_NUImXhsfraGu0Tb.mp4">
         <picture>
           <img src="./assets/the-little-prince.webp?v=2" width="1280" height="720" alt="小王子站在草地上的木桥上，望向远方的云海">
         </picture>
