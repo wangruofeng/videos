@@ -338,7 +338,19 @@ dialog.portrait { width: min(520px, 94vw) }
 .player-cover img { position: absolute; inset: 0; height: 100%; opacity: .9 }
 .player-cover:is(:hover,:focus-visible) .play-mark { background: var(--play-hover); transform: scale(1.06) }
 .player-cover:focus-visible { outline-offset: -3px }
-.loading { position: absolute; top: 50%; transform: translateY(-50%); color: #ccc; font-size: 14px }
+.player .loading {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 32px;
+  height: 32px;
+  border: 3px solid #ffffff40;
+  border-top-color: white;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: video-spin .8s linear infinite;
+}
+@keyframes video-spin { to { transform: rotate(1turn) } }
 .unavailable { padding: 10px 16px; border-radius: 10px; background: var(--wash); margin-bottom: 16px }
 .detail-body > img { aspect-ratio: 16/9; max-height: 40dvh }
 .detail-body .details { padding: 24px 30px 30px }
@@ -518,31 +530,40 @@ dl a:hover { text-decoration: underline; text-underline-offset: 3px }
   --panel-height: min(260px, 64dvh - 58px, 100cqw / var(--ratio) - 58px);
   display: flex;
   align-items: center;
-  padding: 32px 8px 6px;
-  background: linear-gradient(transparent, rgb(0 0 0 / 68%));
+  gap: 4px;
+  padding: 24px 6px 6px;
+  isolation: isolate;
   color: white;
   transition: opacity .2s;
+}
+.video-controls::before {
+  content: "";
+  position: absolute;
+  inset: clamp(-72px, -7cqw, -24px) 0 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, rgb(0 0 0 / 12%) 25%, rgb(0 0 0 / 44%) 58%, rgb(0 0 0 / 72%));
 }
 .video-controls.idle:not(:hover, :has(:focus-visible, details[open])) { opacity: 0; pointer-events: none }
 .video-controls :is(button, summary) {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   list-style: none;
 }
 .video-controls summary::-webkit-details-marker { display: none }
 .video-controls :is(button, summary):hover, .video-settings[open] summary,
 .video-sound:hover button { background: #ffffff26 }
-.video-controls svg { width: 22px; height: 22px; filter: drop-shadow(0 1px 2px #0006) }
-.video-time { margin-left: auto; font: 500 16px/1 system-ui; font-variant-numeric: tabular-nums; white-space: nowrap; text-shadow: 0 1px 3px #0008 }
+.video-controls svg { width: 20px; height: 20px; filter: drop-shadow(0 1px 2px #0006) }
+.video-time { margin-left: auto; padding-inline: 6px; font: 500 14px/1 system-ui; font-variant-numeric: tabular-nums; white-space: nowrap; text-shadow: 0 1px 3px #0008 }
 .video-controls input { margin: 0; accent-color: white; cursor: pointer }
 .video-controls .seek {
   position: absolute;
-  inset: auto 14px 0;
+  inset: 8px 14px auto;
   width: calc(100% - 28px);
-  height: 10px;
+  height: 16px;
   appearance: none;
   background: linear-gradient(to right, white var(--played), #ffffff50 var(--played)) center / 100% 3px no-repeat;
 }
@@ -558,30 +579,43 @@ dl a:hover { text-decoration: underline; text-underline-offset: 3px }
 }
 .volume-panel {
   display: none;
+  background: rgb(0 0 0 / 38%);
+  backdrop-filter: blur(6px);
   left: 50%;
   transform: translateX(-50%);
   border-radius: 24px;
   padding: 14px 8px;
 }
 .video-sound:is(:hover, :focus-within) .volume-panel { display: flex }
-.volume-panel input { writing-mode: vertical-lr; direction: rtl; width: 18px; height: min(132px, var(--panel-height) - 28px) }
+.volume-panel input {
+  appearance: none;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 18px;
+  height: min(132px, var(--panel-height) - 28px);
+  border: 0;
+  background: linear-gradient(to top, white var(--volume), #ffffff50 var(--volume)) center / 4px calc(100% - 14px) no-repeat;
+}
+.volume-panel input::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border: 0; border-radius: 50%; background: white }
+.volume-panel input::-moz-range-track { background: transparent; border: 0 }
+.volume-panel input::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: white }
 .video-options { right: 0; width: 156px; max-height: var(--panel-height); overflow: auto; font-size: 14px }
 .video-options strong { display: block; padding: 6px 10px; color: #fffc; font-size: 12px }
 .video-options button { display: flex; justify-content: space-between; width: 100%; height: 34px; border-radius: 8px; padding: 0 10px }
-.video-options button[aria-pressed=true]::after { content: '✓' }
+.video-options button svg { width: 16px; height: 16px; stroke-width: 2.4; filter: none }
 @container (max-width: 480px) {
-  .video-controls { padding-inline: 3px }
+  .video-controls { gap: 3px; padding-inline: 3px }
   .video-controls :is(button, summary):not(.video-options button) { width: 36px; height: 36px }
-  .video-time { font-size: 13px }
-  .video-controls svg { width: 19px; height: 19px }
+  .video-time { font-size: 12px }
+  .video-controls svg { width: 17px; height: 17px }
 }
 
 .player:fullscreen .video-controls { --panel-height: min(260px, 100dvh - 58px) }
 @container (min-width: 720px) {
   .video-controls { padding-inline: 6px }
-  .video-controls > button, .video-sound button, .video-settings summary { width: 56px; height: 56px }
-  .video-controls svg { width: 28px; height: 28px }
-  .video-time { font-size: 22px }
-  .volume-panel { padding: 20px 12px }
-  .volume-panel input { width: 22px; height: min(162px, var(--panel-height) - 52px) }
+  .video-controls > button, .video-sound button, .video-settings summary { width: 44px; height: 44px }
+  .video-controls svg { width: 22px; height: 22px }
+  .video-time { font-size: 16px }
+  .volume-panel { padding: 16px 10px }
+  .volume-panel input { width: 18px; height: min(140px, var(--panel-height) - 32px) }
 }

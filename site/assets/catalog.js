@@ -183,6 +183,7 @@ function setupQuality(bar, hls, video, mp4) {
   settings.append(trigger, panel);
   bar.append(settings);
   const choices = new Map();
+  const check = icon('check');
   let selected = -1;
   let resumeAt = 0;
   let timeout;
@@ -192,6 +193,7 @@ function setupQuality(bar, hls, video, mp4) {
       choice.setAttribute('aria-pressed', String(size === selected));
     }
     choices.get(-1).textContent = selected === -1 && sizes[current] ? '自动 (' + sizes[current] + 'p)' : '自动';
+    choices.get(selected).append(check);
   }
 
   // 同一个 video 保留音量、静音和全屏状态，跨源时单独恢复播放位置。
@@ -319,6 +321,7 @@ function setupControls(stage, video, hls, mp4) {
   };
   video.onvolumechange = () => {
     volume.value = video.muted ? 0 : video.volume;
+    volume.style.setProperty('--volume', volume.valueAsNumber * 100 + '%');
     if (video.muted || !video.volume) label(mute, 'muted', '取消静音');
     else label(mute, 'volume', '静音');
   };
@@ -366,7 +369,6 @@ function setupControls(stage, video, hls, mp4) {
   video.onplaying = reveal;
   video.onclick = toggle;
   stage.onpointermove = stage.onpointerdown = reveal;
-  video.controls = false;
   stage.append(bar);
   return () => {
     clearTimeout(timer);
@@ -385,9 +387,14 @@ function createPlayer(entry, autoplay) {
   async function load() {
     disposePlayer?.();
     retry.hidden = false;
-    const loading = element('p', 'loading', '正在加载视频…');
+    const loading = element('span', 'loading');
+    loading.setAttribute('role', 'status');
+    loading.setAttribute('aria-label', '正在加载视频');
     const video = element('video', '');
-    video.controls = true;
+    video.addEventListener('waiting', () => { loading.hidden = video.paused; });
+    for (const event of ['canplay', 'playing', 'pause', 'ended']) {
+      video.addEventListener(event, () => { loading.hidden = true; });
+    }
     video.playsInline = true;
     video.setAttribute('aria-label', entry.title);
     stage.replaceChildren(video, loading);
@@ -414,8 +421,7 @@ function createPlayer(entry, autoplay) {
       frame.allow = 'fullscreen; picture-in-picture; autoplay';
       frame.allowFullscreen = true;
       frame.src = 'https://twitter.com/i/videos/tweet/' + entry.postId + '?autoplay=1';
-      frame.onload = () => loading.remove();
-      stage.replaceChildren(loading, frame);
+      stage.replaceChildren(frame);
     }
     const source = entry.card.dataset.hls;
     if (!source) return fallback();
@@ -436,7 +442,6 @@ function createPlayer(entry, autoplay) {
       };
       video.onloadedmetadata = () => {
         clearTimeout(timeout);
-        loading.remove();
       };
       hls.on(Hls.Events.ERROR, (_, data) => {
         if (data.fatal) fallback();
@@ -446,7 +451,7 @@ function createPlayer(entry, autoplay) {
         video.play().catch(error => {
           if (error.name === 'NotAllowedError') {
             clearTimeout(timeout);
-            loading.remove();
+            loading.hidden = true;
           }
         });
       });
