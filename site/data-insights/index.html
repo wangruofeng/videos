@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN" hidden>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0c0d0f">
+  <script src="../assets/insights.js" data-dashboard></script>
+  <title>Data Insights · Videos</title>
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="insights.css">
+  <script src="../assets/theme.js"></script>
+  <script defer src="dashboard.js"></script>
+</head>
+<body>
+  <main>
+    <header><a class="brand" href="../"><img src="../assets/logo.svg" width="36" height="32" alt="">Videos</a>
+      <div class="filters"><button id="theme-toggle" hidden>切换主题</button><a href="../?admin=0">退出洞察</a></div></header>
+    <div class="line"><h1>Data Insights</h1><button id="scan" disabled>检测资源</button></div>
+    <p id="progress" role="status">正在读取首页目录…</p>
+    <div id="report" hidden>
+      <section>
+        <div id="metrics"></div>
+        <div id="strip" aria-label="按首页顺序查看条目"></div>
+        <p>每格代表一条记录，点击定位。健康度为目录校验通过且未标记播放受限的条目占比。资源检测单独统计。</p>
+      </section>
+      <div class="charts">
+        <section><h2>分类分布 <small>可多选归类</small></h2><div id="categories"></div></section>
+        <section><h2>播放方式</h2><div id="formats"></div><p id="backup"></p></section>
+      </div>
+      <div class="line"><h2>检测明细 <small id="count"></small></h2>
+        <div class="filters">
+          <input type="search" id="search" placeholder="搜索标题、作者、问题" aria-label="搜索条目">
+          <select id="filter" aria-label="筛选检测结果">
+            <option value="">全部条目</option><option>目录异常</option><option>播放受限</option>
+            <option>资源异常</option><option>待确认</option><option>资源通过</option>
+          </select>
+        </div>
+      </div>
+      <p>检测封面尺寸、HLS 主清单和 MP4 响应。跨域或超时列为待确认。未验证整片播放和原帖可访问性。</p>
+      <div id="rows"></div>
+    </div>
+  </main>
+</body>
+</html>

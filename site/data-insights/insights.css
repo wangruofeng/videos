@@ -1,0 +1,46 @@
+:root { --warn: #ffbb65; --bad: #ff797e }
+:root[data-theme=light] { --warn: #955100; --bad: #bc2333 }
+main { width: min(1100px, 92%); margin: auto; padding-bottom: 60px }
+header, .line, .filters, #strip, .row { display: flex; align-items: center; gap: 12px }
+header, .line { justify-content: space-between }
+header { height: 76px; border-bottom: 1px solid var(--rule) }
+.line { margin: 32px 0 8px; flex-wrap: wrap }
+h1 { font-size: clamp(26px,4vw,38px); letter-spacing: -.04em }
+h2 { font-size: 18px }
+p, small, #theme-toggle { color: var(--muted); font-size: 13px; font-weight: 400 }
+small { margin-left: 6px }
+#scan, input, select { border-radius: 8px; padding: 10px 16px; font-size: 14px; background: var(--paper); border: 1px solid var(--rule) }
+#scan { background: var(--lime); color: #141609; font-weight: 650 }
+button:disabled { opacity: .65; cursor: wait }
+section { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: clamp(16px, 3vw, 30px); margin-top: 18px }
+#metrics, .charts { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px }
+.charts { grid-template-columns: 1fr 1fr }
+#metrics strong { display: block; font-size: clamp(24px,3vw,38px); letter-spacing: -.04em; font-weight: 550 }
+.good, #metrics div:first-child strong, a:hover { color: var(--accent) }
+.warn { color: var(--warn) }
+.bad { color: var(--bad) }
+#strip { gap: 3px; margin: 20px 0 12px }
+#strip button { flex: 1; height: 30px; background: currentColor; border-radius: 2px }
+#strip button:hover { transform: scaleY(1.3) }
+.barline { display: grid; grid-template-columns: 7em 1fr 2em; gap: 12px; align-items: center; font-size: 14px; margin-top: 14px }
+.barline span:last-child { text-align: right }
+.track, .track i { display: block; height: 6px; border-radius: 6px; background: var(--wash) }
+.track i { background: var(--accent) }
+#formats i { background: #79a6ed }
+#backup { margin-top: 22px; border-top: 1px solid var(--rule); padding-top: 16px }
+.row { padding: 17px 0; border-bottom: 1px solid var(--rule); scroll-margin: 20vh; overflow-wrap: anywhere }
+.row img { width: 88px; aspect-ratio: 16/9; border-radius: 6px; object-fit: cover }
+.row div { flex: 1; min-width: 0 }
+.row p { margin-top: 4px }
+.row b { font-size: 13px; font-weight: 500 }
+.row:focus { background: var(--wash) }
+#rows { margin-top: 14px }
+@media(max-width: 720px) {
+  .charts { display: block }
+  #metrics { grid-template-columns: 1fr 1fr }
+  .filters { width: 100% }
+  input { min-width: 0; flex: 1 }
+  #strip { gap: 1px }
+  .row img { width: 58px }
+  .row { gap: 8px; font-size: 14px }
+}
