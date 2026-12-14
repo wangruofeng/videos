@@ -15,7 +15,17 @@
   <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=96fe873f" sizes="180x180">
   <link rel="preload" href="./assets/geist.woff2" as="font" type="font/woff2" crossorigin>
   <script src="./assets/theme.js?v=3"></script>
-  <link rel="stylesheet" href="./assets/site.css?v=21">
+  <link rel="stylesheet" href="./assets/site.css?v=22">
+  <script>
+    // defer 脚本执行结束后再展示目录。慢网或脚本失败时仍可通过原链接观看。
+    document.documentElement.classList.add('catalog-pending');
+    const catalogTimeout = setTimeout(revealCatalog, 10000);
+    function revealCatalog() {
+      clearTimeout(catalogTimeout);
+      document.documentElement.classList.remove('catalog-pending');
+    }
+    document.addEventListener('DOMContentLoaded', revealCatalog, { once: true });
+  </script>
   <script defer src="./assets/catalog.js?v=14"></script>
 </head>
 <body id="top">
@@ -82,6 +92,13 @@
   </header>
   <main>
     <h1 class="sr-only">若风的视频收藏馆</h1>
+    <div class="catalog-placeholder" role="status">
+      <span class="sr-only">正在加载视频目录</span>
+      <div class="shell stage" aria-hidden="true"><div></div></div>
+      <div class="shell placeholder-grid" aria-hidden="true">
+        <div></div><div></div><div></div><div></div>
+      </div>
+    </div>
     <section class="feature" aria-label="本期精选" hidden>
       <div class="backdrop"></div>
       <div class="shell stage">

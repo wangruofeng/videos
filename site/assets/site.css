@@ -229,10 +229,41 @@ svg {
 .views svg { width: 18px; height: 18px }
 .views button:last-child { margin-right: -9px }
 
-.video-grid {
+:is(.video-grid, .placeholder-grid) {
   display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); align-items: start;
   gap: 32px clamp(16px, 1.5vw, 30px);
   scroll-margin-top: calc(var(--nav) + var(--tools));
+}
+/* 等待目录初始化时沿用精选和卡片的响应式尺寸。 */
+.catalog-placeholder, .catalog-pending .video-grid { display: none }
+.catalog-pending .catalog-placeholder { display: block; min-height: 100dvh }
+.catalog-placeholder .stage {
+  margin-top: calc(-1 * var(--nav));
+  background: linear-gradient(110deg, transparent, var(--wash));
+}
+.catalog-placeholder .stage > div {
+  width: min(80%, 460px); height: 42px; border-radius: 10px;
+  background: var(--wash); box-shadow: 0 39px 0 -13px var(--wash);
+}
+.placeholder-grid { padding-block: var(--tools) 32px; position: relative }
+.placeholder-grid::before {
+  content: ""; position: absolute; top: calc(var(--tools) / 2 - 16px);
+  width: min(70%, 440px); height: 32px; border-radius: 18px; background: var(--wash);
+}
+.placeholder-grid > div::before, .placeholder-grid > div::after {
+  content: ""; display: block; background: var(--wash); border-radius: var(--radius);
+}
+.placeholder-grid > div::before { aspect-ratio: 16/9 }
+.placeholder-grid > div::after {
+  margin-block: 14px 23px; width: 76%; height: 16px; box-shadow: 0 23px 0 -2px var(--wash);
+}
+
+/* 无脚本时保留标题、来源和直接观看链接。 */
+.video-grid:not(.enhanced) .details :is(.summary, .kind, .hint, .original) { display: none }
+.video-grid:not(.enhanced) .details nav { margin-top: 6px }
+.video-grid:not(.enhanced) .play {
+  background: none; color: var(--text); padding: 0; height: auto;
+  font-size: 14px; text-decoration: underline;
 }
 .entry { scroll-margin-top: calc(var(--nav) + var(--tools)); min-width: 0; overflow-wrap: anywhere; position: relative }
 .entry picture, .enhanced .details > * { min-width: 0 }
@@ -399,7 +430,7 @@ dl a:hover { text-decoration: underline; text-underline-offset: 3px }
 }
 @media (max-width: 1150px) {
   :root { --nav: 70px; --gutter: 4vw; --tools: 76px }
-  .video-grid { grid-template-columns: repeat(3, minmax(0,1fr)) }
+  :is(.video-grid, .placeholder-grid) { grid-template-columns: repeat(3, minmax(0,1fr)) }
   .stage { gap: 10px; min-height: 430px; padding: 100px 0 38px }
   .actions { margin-top: 24px }
   .spotlight { width: 46% }
@@ -430,7 +461,7 @@ dl a:hover { text-decoration: underline; text-underline-offset: 3px }
 }
 @media (max-width: 820px) {
   :root { --radius: 10px }
-  .video-grid { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 24px }
+  :is(.video-grid, .placeholder-grid) { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 24px }
   .header-actions .site-links { display: none }
   footer .site-links { display: flex; padding-left: 0; gap: 0 }
   footer .site-links::before { display: none }
@@ -470,6 +501,10 @@ dl a:hover { text-decoration: underline; text-underline-offset: 3px }
       linear-gradient(35deg, #0c0d0f 24%, transparent 65%);
   }
   .stage { flex-direction: column; align-items: stretch; padding: clamp(180px, 48vw, 240px) 0 16px; gap: 23px }
+  /* 预留两行简介、操作按钮和精选缩略图的位置。 */
+  .catalog-placeholder .stage {
+    min-height: calc(clamp(180px, 48vw, 240px) + clamp(57px, 15.6vw, 78px) + 219px);
+  }
   .spotlight { width: 100% }
   .spotlight h2:lang(en) { font-size: clamp(54px, 14.7vw, 74px); margin: 8px 0 10px -.04em }
   .spotlight h2, .spotlight h2.long {
@@ -503,7 +538,7 @@ dl a:hover { text-decoration: underline; text-underline-offset: 3px }
   .tools { gap: 1px }
   .context { padding-top: 15px }
   .context h2 { font-size: 23px }
-  .video-grid { gap: 22px 12px }
+  :is(.video-grid, .placeholder-grid) { gap: 22px 12px }
   .details h2 { font-size: 14px; line-height: 1.45 }
   .open-detail { text-wrap: balance; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal }
   .enhanced .details { padding: 9px 21px 0 0 }
