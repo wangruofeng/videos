@@ -7,7 +7,7 @@
 <p align="center">若风的视频收藏馆，收录 AI 视频、X 上的热门作品和交互演示。</p>
 
 <p align="center">
-  <a href="https://videos.wangruofeng007.com/"><img alt="收录 49 部作品" src="https://img.shields.io/badge/作品-49-d2fc50?style=flat-square"></a>
+  <a href="https://videos.wangruofeng007.com/"><img alt="收录 51 部作品" src="https://img.shields.io/badge/作品-51-d2fc50?style=flat-square"></a>
   <a href="site/index.html"><img alt="7 个主题" src="https://img.shields.io/badge/主题-7-d2fc50?style=flat-square"></a>
   <a href="#部署"><img alt="Cloudflare Pages 部署" src="https://img.shields.io/badge/Cloudflare-Pages-f48120?style=flat-square"></a>
 </p>
