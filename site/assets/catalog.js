@@ -51,6 +51,7 @@ const entries = [...grid.querySelectorAll('.entry')].map(card => {
   const author = card.querySelector('dd').textContent.split(' · ')[0];
   return {
     card, categories, play, author,
+    localVideo: play.origin === location.origin && play.pathname.endsWith('.mp4'),
     postId: play.hostname === 'x.com' && play.pathname.match(/\/status\/(\d+)/)?.[1],
     unavailable: card.dataset.unavailable,
     key: play.getAttribute('href'),
@@ -115,10 +116,10 @@ function playMark() {
 }
 
 function watchControl(entry, compact = false) {
-  const control = entry.postId ? element('button', '') : entry.play.cloneNode(false);
+  const control = entry.postId || entry.localVideo ? element('button', '') : entry.play.cloneNode(false);
   control.className = compact ? 'quick-play' : 'play primary';
   let label = entry.play.textContent;
-  if (entry.postId) {
+  if (entry.postId || entry.localVideo) {
     label = entry.unavailable ? '暂不可播' : '立即播放';
     control.setAttribute('aria-haspopup', 'dialog');
     control.onclick = () => showDetails(entry, compact ? visible : picks, true);
@@ -141,7 +142,7 @@ for (const entry of entries) {
   }
   const trigger = element('button', 'open-detail', title);
   trigger.setAttribute('aria-haspopup', 'dialog');
-  if (entry.postId && !entry.unavailable) {
+  if ((entry.postId || entry.localVideo) && !entry.unavailable) {
     trigger.title = '站内播放';
     card.append(playMark());
   }
@@ -423,6 +424,13 @@ function createPlayer(entry, autoplay) {
       frame.src = 'https://twitter.com/i/videos/tweet/' + entry.postId + '?autoplay=1';
       stage.replaceChildren(frame);
     }
+    if (entry.localVideo) {
+      clearTimeout(timeout);
+      video.controls = true;
+      video.src = entry.play.href;
+      video.play().catch(() => { loading.hidden = true; });
+      return;
+    }
     const source = entry.card.dataset.hls;
     if (!source) return fallback();
     try {
@@ -496,16 +504,21 @@ function showDetails(entry, items, autoplay = false) {
   disposePlayer?.();
   playerActions.replaceChildren();
   dialog.classList.remove('portrait');
-  const playable = Boolean(entry.postId && !entry.unavailable);
+  const playable = Boolean((entry.postId || entry.localVideo) && !entry.unavailable);
   dialog.classList.toggle('cinema', playable);
   let media = entry.card.querySelector('img').cloneNode();
   const nav = info.querySelector('nav');
   const primary = nav.querySelector('.primary');
-  if (entry.postId) {
+  if (entry.postId || entry.localVideo) {
     if (playable) media = createPlayer(entry, autoplay);
     else info.prepend(element('p', 'unavailable', entry.unavailable));
+    if (entry.localVideo) {
+      primary.href = info.querySelector('dl a').href;
+      primary.target = '_blank';
+      primary.rel = 'noopener noreferrer';
+    }
     primary.className = 'external';
-    primary.replaceChildren('在 X 打开', icon('external'));
+    primary.replaceChildren(entry.localVideo ? '打开原项目' : '在 X 打开', icon('external'));
     playerActions.append(primary);
     if (!nav.childElementCount) nav.remove();
   } else {

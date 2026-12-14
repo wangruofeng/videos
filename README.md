@@ -7,7 +7,7 @@
 <p align="center">若风的视频收藏馆，收录 AI 视频、X 上的热门作品和交互演示。</p>
 
 <p align="center">
-  <a href="https://videos.wangruofeng007.com/"><img alt="收录 47 部作品" src="https://img.shields.io/badge/作品-47-d2fc50?style=flat-square"></a>
+  <a href="https://videos.wangruofeng007.com/"><img alt="收录 48 部作品" src="https://img.shields.io/badge/作品-48-d2fc50?style=flat-square"></a>
   <a href="site/index.html"><img alt="7 个主题" src="https://img.shields.io/badge/主题-7-d2fc50?style=flat-square"></a>
   <a href="#部署"><img alt="Cloudflare Pages 部署" src="https://img.shields.io/badge/Cloudflare-Pages-f48120?style=flat-square"></a>
 </p>
@@ -94,6 +94,8 @@ node scripts/sync-hls.mjs --refresh
 
 填写封面替代文本、类型、标题、简介、收录日期、播放链接及唯一的 `nav` 无障碍名称。发布者、分享者和视频来源分别链接到对应原帖，译作另注翻译整理者。
 
+站内 MP4 放在 `site/media/`，主链接直接指向视频，出处中的第一个链接指向原项目。
+
 X 视频的主链接使用 `https://x.com/作者/status/帖子ID`。播放器从中提取帖子 ID，「稍后看」也用主链接识别作品。
 
 | 属性 | 用法 |
@@ -116,7 +118,7 @@ Cloudflare Pages 项目 `videos` 跟踪本仓库的 `main` 分支，推送后自
 
 站点没有 `404.html`，不存在的路径也可能返回状态码 200 和首页。核验时请检查页面内容。Cloudflare 可能在 `</body>` 前注入脚本，线上 HTML 与仓库文件的哈希可能不同。
 
-视频由 X CDN 直接传输。为避免带外站来源的请求被拒绝，首页使用 `no-referrer`。首页的其他请求和外链也不会发送来源页地址。
+X 视频由 X CDN 直接传输。为避免带外站来源的请求被拒绝，首页使用 `no-referrer`。首页的其他请求和外链也不会发送来源页地址。
 
 </details>
 
